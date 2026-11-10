@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk — NTP Internship</title>
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+  <div class="auth">
+    <aside class="auth-side">
+      <div class="photo"><img src="assets/img/ntp-aero.webp" alt=""></div>
+      <a class="brand" href="index.html"><span class="logo-chip"><img src="assets/img/logo-ntp.webp" alt="PT Nusantara Turbin dan Propulsi" width="230" height="34"></span><span class="brand-sub">Internship<br>Program</span></a>
+      <div>
+        <span class="eyebrow">Selamat datang kembali</span>
+        <blockquote>Pantau lamaran, jadwal pertemuan, dan laporan magangmu <b>dalam satu tempat.</b></blockquote>
+        <div class="points">
+          <span><i data-ico="checkCircle"></i>Status lamaran dan keputusan terbaru</span>
+          <span><i data-ico="checkCircle"></i>Konfirmasi pertemuan dengan satu klik</span>
+          <span><i data-ico="checkCircle"></i>Unggah laporan mingguan langsung dari HP</span>
+        </div>
+      </div>
+      <p class="xs" style="opacity:.7">Foto: PT Nusantara Turbin dan Propulsi</p>
+    </aside>
+
+    <div class="auth-form">
+      <div class="auth-top"><a href="index.html"><i data-ico="arrowLeft" data-cls="ico-sm"></i> Beranda</a><span class="muted">Belum punya akun? <a href="daftar.html">Daftar</a></span></div>
+      <div class="inner">
+        <h1>Masuk</h1>
+        <p class="muted">Gunakan email dan password akunmu.</p>
+        <div class="alert alert-error" id="err" role="alert" tabindex="-1" hidden><i data-ico="alert"></i><p>Email atau password salah. Periksa kembali lalu coba lagi.</p></div>
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="email">Email</label>
+            <div class="input-icon"><i data-ico="mail"></i><input class="input" id="email" name="email" type="email" autocomplete="email" required placeholder="nama@email.com"></div>
+          </div>
+          <div class="field">
+            <div style="display:flex;justify-content:space-between;align-items:baseline"><label for="password" class="label">Password</label><a class="small" href="lupa-password.html">Lupa password?</a></div>
+            <div class="input-icon"><i data-ico="lock"></i><input class="input" id="password" name="password" type="password" autocomplete="current-password" required style="padding-right:48px"><button type="button" class="toggle-pw" aria-controls="password" aria-label="Tampilkan password"><i data-ico="eye"></i></button></div>
+          </div>
+          <div class="field"><label class="check"><input type="checkbox"> Ingat saya di perangkat ini</label></div>
+          <button class="btn btn-primary btn-block btn-lg" type="submit" id="submitBtn">Masuk <i data-ico="arrowRight"></i></button>
+        </form>
+
+        <div class="divider">Akun demo prototype</div>
+        <div class="demo-accounts">
+          <button class="demo-acc" data-email="peserta@demo.test"><span class="avatar sm c3" aria-hidden="true">P</span><span><strong>Peserta</strong><br><span class="xs muted">peserta@demo.test</span></span><i data-ico="chevronRight"></i></button>
+          <button class="demo-acc" data-email="hr@demo.test"><span class="avatar sm c1" aria-hidden="true">HR</span><span><strong>HR</strong><br><span class="xs muted">hr@demo.test</span></span><i data-ico="chevronRight"></i></button>
+          <button class="demo-acc" data-email="dept@demo.test"><span class="avatar sm c2" aria-hidden="true">D</span><span><strong>Departemen / Pembimbing</strong><br><span class="xs muted">dept@demo.test</span></span><i data-ico="chevronRight"></i></button>
+        </div>
+        <p class="xs subtle mt-16">Prototype: role ditentukan dari email demo (password bebas). Pada sistem asli, role berasal dari server — tidak ada pilihan role saat login.</p>
+      </div>
+    </div>
+  </div>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      var map = { 'peserta@demo.test': 'peserta', 'hr@demo.test': 'hr', 'dept@demo.test': 'departemen' };
+      var form = document.getElementById('loginForm'), err = document.getElementById('err');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = document.getElementById('email').value.trim().toLowerCase(), pw = document.getElementById('password').value;
+        if (map[email] && pw) {
+          var b = document.getElementById('submitBtn'); b.disabled = true; b.textContent = 'Memproses…';
+          setTimeout(function () { location.href = map[email] + '/dashboard.html'; }, 350);
+        } else { err.hidden = false; err.focus(); }
+      });
+      document.querySelectorAll('.demo-acc').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.getElementById('email').value = b.dataset.email;
+          document.getElementById('password').value = 'demo1234';
+          err.hidden = true; form.requestSubmit();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

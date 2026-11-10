@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detail Lamaran — HR</title>
+  <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body data-role="hr" data-page="lamaran-detail" data-nav="lamaran" data-title="Detail lamaran">
+<div id="page" hidden>
+  <div class="page-head">
+    <div style="display:flex;gap:18px;align-items:center">
+      <span class="avatar lg c6" aria-hidden="true">AK</span>
+      <div>
+        <ol class="crumbs"><li><a href="dashboard.html">Dashboard</a></li><li><a href="lamaran.html">Lamaran</a></li><li>MAG-2026-0047</li></ol>
+        <h1>Andi Kurniawan</h1>
+        <p>MAG-2026-0047 · Pemasaran · dikirim 5 November 2026 · versi aktif 1</p>
+      </div>
+    </div>
+    <div class="actions"><span data-status="under_review"></span><a class="btn btn-ghost" href="lamaran.html"><i data-ico="arrowLeft"></i>Kembali ke daftar</a></div>
+  </div>
+
+  <div class="grid grid-main">
+    <div class="card">
+      <div class="tabs" role="tablist" aria-label="Detail kandidat">
+        <button role="tab" id="t1" aria-controls="p1" aria-selected="true"><i data-ico="user" data-cls="ico-sm"></i>Profil</button>
+        <button role="tab" id="t2" aria-controls="p2"><i data-ico="file" data-cls="ico-sm"></i>Berkas <span class="count">3</span></button>
+        <button role="tab" id="t3" aria-controls="p3"><i data-ico="history" data-cls="ico-sm"></i>Timeline</button>
+        <button role="tab" id="t4" aria-controls="p4"><i data-ico="calendar" data-cls="ico-sm"></i>Pertemuan</button>
+        <button role="tab" id="t5" aria-controls="p5"><i data-ico="lock" data-cls="ico-sm"></i>Catatan internal</button>
+      </div>
+
+      <div role="tabpanel" id="p1" aria-labelledby="t1">
+        <div class="grid grid-2">
+          <div><h3>Data diri</h3><dl class="dl">
+            <dt>Email</dt><dd>andi@demo.test</dd><dt>No. HP</dt><dd>0813-0000-0047</dd><dt>Kampus</dt><dd>Politeknik Demo</dd><dt>Program studi</dt><dd>D4 Bisnis Digital</dd><dt>Semester</dt><dd>7</dd></dl></div>
+          <div><h3>Pengajuan</h3><dl class="dl">
+            <dt>Departemen</dt><dd>Pemasaran</dd><dt>Periode usulan</dt><dd>1 Feb – 30 Apr 2027</dd><dt>Durasi</dt><dd>3 bulan kalender ✓</dd><dt>Tahun kuota</dt><dd>2027</dd></dl></div>
+        </div>
+        <hr>
+        <h3>Motivasi</h3>
+        <p class="muted">Tertarik mempelajari strategi konten digital dan analitik kampanye pada perusahaan dengan skala nasional.</p>
+      </div>
+
+      <div role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+        <div class="alert alert-info"><i data-ico="shield"></i><p>File privat — dibuka melalui endpoint berizin. Jangan mengunduh ke perangkat publik.</p></div>
+        <div class="file-row"><span class="f-ico">PDF</span><div class="f-body"><div class="f-name">CV_Andi_Kurniawan.pdf</div><div class="f-meta">388 KB · v1 · 5 Nov 2026</div></div><a class="btn btn-ghost btn-sm" href="#"><i data-ico="eye" data-cls="ico-sm"></i>Lihat</a><a class="btn btn-ghost btn-sm" href="#" aria-label="Unduh"><i data-ico="download" data-cls="ico-sm"></i></a></div>
+        <div class="file-row"><span class="f-ico">PDF</span><div class="f-body"><div class="f-name">Surat_Pengantar.pdf</div><div class="f-meta">204 KB · v1 · 5 Nov 2026</div></div><a class="btn btn-ghost btn-sm" href="#"><i data-ico="eye" data-cls="ico-sm"></i>Lihat</a><a class="btn btn-ghost btn-sm" href="#" aria-label="Unduh"><i data-ico="download" data-cls="ico-sm"></i></a></div>
+        <div class="file-row"><span class="f-ico">PDF</span><div class="f-body"><div class="f-name">Transkrip.pdf</div><div class="f-meta">602 KB · v1 · 5 Nov 2026</div></div><a class="btn btn-ghost btn-sm" href="#"><i data-ico="eye" data-cls="ico-sm"></i>Lihat</a><a class="btn btn-ghost btn-sm" href="#" aria-label="Unduh"><i data-ico="download" data-cls="ico-sm"></i></a></div>
+        <h3 class="mt-24">Checklist pemeriksaan</h3>
+        <ul class="checklist">
+          <li><label class="check"><input type="checkbox" checked> CV terbaca dan lengkap</label></li>
+          <li><label class="check"><input type="checkbox" checked> Surat pengantar bertanda tangan &amp; bercap</label></li>
+          <li><label class="check"><input type="checkbox"> Transkrip resmi kampus</label></li>
+        </ul>
+      </div>
+
+      <div role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+        <ol class="timeline">
+          <li class="done"><span class="pt"><i data-ico="check"></i></span><div class="t">Lamaran dikirim (v1)</div><div class="d">5 November 2026, 16.02 WIB</div></li>
+          <li class="done"><span class="pt"><i data-ico="check"></i></span><div class="t">Departemen Pemasaran menyetujui berkas</div><div class="d">8 November 2026, 10.12 WIB · oleh Nadia Rahma</div></li>
+          <li class="now"><span class="pt"><i data-ico="hourglass"></i></span><div class="t">Menunggu keputusan HR</div><div class="d">Sejak 8 November 2026</div></li>
+          <li><span class="pt"></span><div class="t">Pertemuan</div><div class="d">Dijadwalkan setelah kedua pihak menyetujui berkas</div></li>
+          <li><span class="pt"></span><div class="t">Keputusan akhir</div></li>
+          <li><span class="pt"></span><div class="t">Penempatan</div></li>
+        </ol>
+      </div>
+
+      <div role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+        <div class="empty"><div class="e-ico"><i data-ico="calendar" data-cls="ico-lg"></i></div><h3>Belum ada pertemuan</h3><p>Pertemuan dapat dijadwalkan setelah berkas disetujui HR dan departemen.</p><button class="btn btn-primary" disabled><i data-ico="plus"></i>Jadwalkan pertemuan</button></div>
+      </div>
+
+      <div role="tabpanel" id="p5" aria-labelledby="t5" hidden>
+        <div class="alert alert-warning"><i data-ico="lock"></i><p>Catatan internal <strong>tidak terlihat oleh peserta</strong> dan tidak masuk ekspor CSV secara default.</p></div>
+        <div class="thread">
+          <div class="comment"><span class="avatar sm c4" aria-hidden="true">NR</span><div class="bubble"><div class="c-meta"><strong>Nadia Rahma</strong> · Dept. Pemasaran · 8 Nov 2026</div>Portofolio konten media sosialnya cukup kuat, cocok untuk tim konten.</div></div>
+        </div>
+        <form class="mt-16" data-demo="Catatan internal tersimpan (simulasi).">
+          <label class="sr-only" for="note">Catatan internal</label>
+          <textarea class="input" id="note" placeholder="Tulis catatan internal…"></textarea>
+          <button class="btn btn-secondary mt-8" type="submit">Simpan catatan</button>
+        </form>
+      </div>
+    </div>
+
+    <aside class="stack">
+      <div class="card">
+        <div class="card-head"><h3>Persetujuan berkas</h3><span class="badge badge-outline no-dot">Versi 1</span></div>
+        <div class="approval"><div class="who"><span class="avatar sm c1" aria-hidden="true">HR</span><div><strong>HR</strong><span class="meta">Belum memutuskan</span></div></div><span data-status="pending"></span></div>
+        <div class="approval"><div class="who"><span class="avatar sm c4" aria-hidden="true">PM</span><div><strong>Departemen Pemasaran</strong><span class="meta">Nadia Rahma · 8 Nov 2026</span></div></div><span data-status="approved"></span></div>
+        <hr style="margin:12px 0 16px">
+        <h4>Keputusan HR</h4>
+        <p class="small muted">Satu penolakan menghentikan lamaran. Revisi dan penolakan wajib menyertakan alasan yang terlihat peserta.</p>
+        <div class="stack" style="--gap:10px">
+          <button class="btn btn-primary btn-block" data-modal="approveDlg"><i data-ico="check"></i>Setujui berkas</button>
+        </div>
+        <div class="btn-row mt-8" style="flex-wrap:nowrap">
+          <button class="btn btn-ghost" style="flex:1" data-modal="revDlg"><i data-ico="edit"></i>Minta revisi</button>
+          <button class="btn btn-danger-ghost" style="flex:1" data-modal="rejDlg"><i data-ico="xCircle"></i>Tolak</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Ringkasan</h3>
+        <div class="kv"><span>Kuota Pemasaran 2027</span><span>4 / 13</span></div>
+        <div class="kv"><span>Kuota global 2027</span><span>30 / 60</span></div>
+        <div class="kv"><span>Lamaran lain</span><span>Tidak ada</span></div>
+        <p class="xs subtle mt-8">Kuota belum dipakai sampai penempatan disahkan.</p>
+      </div>
+    </aside>
+  </div>
+
+  <dialog class="modal" id="approveDlg" aria-labelledby="apT">
+    <form method="dialog" data-confirm="Berkas Andi Kurniawan disetujui HR (simulasi). Lamaran siap dijadwalkan pertemuan.">
+      <div class="modal-head"><span class="m-ico green"><i data-ico="checkCircle"></i></span><div><h2 id="apT">Setujui berkas versi 1?</h2><p>Departemen sudah menyetujui. Setelah HR menyetujui, status menjadi <strong>Berkas disetujui</strong> dan pertemuan dapat dijadwalkan.</p></div><button type="button" class="icon-btn" data-close aria-label="Tutup"><i data-ico="x"></i></button></div>
+      <div class="modal-body"><div class="field mb-0"><label for="apNote">Catatan untuk peserta <span class="muted small">(opsional)</span></label><textarea class="input" id="apNote"></textarea></div></div>
+      <div class="modal-foot"><button type="button" class="btn btn-ghost" data-close>Batal</button><button type="submit" class="btn btn-primary">Setujui berkas</button></div>
+    </form>
+  </dialog>
+  <dialog class="modal" id="revDlg" aria-labelledby="rvT">
+    <form method="dialog" data-confirm="Permintaan revisi terkirim ke peserta (simulasi).">
+      <div class="modal-head"><span class="m-ico"><i data-ico="edit"></i></span><div><h2 id="rvT">Minta revisi berkas</h2><p>Peserta akan mengunggah versi baru. Kedua pihak meninjau ulang versi tersebut.</p></div><button type="button" class="icon-btn" data-close aria-label="Tutup"><i data-ico="x"></i></button></div>
+      <div class="modal-body"><div class="field mb-0"><label for="rvReason">Alasan revisi (terlihat peserta) <span class="req">*</span></label><textarea class="input" id="rvReason" data-required placeholder="Contoh: Transkrip belum dilegalisir kampus."></textarea><div class="error-text"></div></div></div>
+      <div class="modal-foot"><button type="button" class="btn btn-ghost" data-close>Batal</button><button type="submit" class="btn btn-primary">Kirim permintaan revisi</button></div>
+    </form>
+  </dialog>
+  <dialog class="modal" id="rejDlg" aria-labelledby="rjT">
+    <form method="dialog" data-confirm="Lamaran ditolak (simulasi). Peserta menerima notifikasi beserta alasannya.">
+      <div class="modal-head"><span class="m-ico red"><i data-ico="alert"></i></span><div><h2 id="rjT">Tolak lamaran Andi Kurniawan?</h2><p>Penolakan bersifat final dan menghentikan lamaran MAG-2026-0047, meskipun departemen telah menyetujui.</p></div><button type="button" class="icon-btn" data-close aria-label="Tutup"><i data-ico="x"></i></button></div>
+      <div class="modal-body"><div class="field mb-0"><label for="rjReason">Alasan penolakan (terlihat peserta) <span class="req">*</span></label><textarea class="input" id="rjReason" data-required></textarea><div class="error-text"></div></div></div>
+      <div class="modal-foot"><button type="button" class="btn btn-ghost" data-close>Batal</button><button type="submit" class="btn btn-danger">Tolak lamaran</button></div>
+    </form>
+  </dialog>
+</div>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

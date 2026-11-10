@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar — NTP Internship</title>
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+  <div class="auth">
+    <aside class="auth-side">
+      <div class="photo"><img src="assets/img/ntp-aero.webp" alt=""></div>
+      <a class="brand" href="index.html"><span class="logo-chip"><img src="assets/img/logo-ntp.webp" alt="PT Nusantara Turbin dan Propulsi" width="230" height="34"></span><span class="brand-sub">Internship<br>Program</span></a>
+      <div>
+        <span class="eyebrow">Buat akun peserta</span>
+        <blockquote><b>Satu akun</b> untuk seluruh proses — seleksi, pertemuan, hingga laporan akhir.</blockquote>
+        <div class="points">
+          <span><i data-ico="checkCircle"></i>Simpan draf lamaran kapan saja</span>
+          <span><i data-ico="checkCircle"></i>Berkas tersimpan privat dan aman</span>
+          <span><i data-ico="checkCircle"></i>Notifikasi setiap ada keputusan</span>
+        </div>
+      </div>
+      <p class="xs" style="opacity:.7">Foto: PT Nusantara Turbin dan Propulsi</p>
+    </aside>
+
+    <div class="auth-form">
+      <div class="auth-top"><a href="index.html"><i data-ico="arrowLeft" data-cls="ico-sm"></i> Beranda</a><span class="muted">Sudah punya akun? <a href="masuk.html">Masuk</a></span></div>
+      <div class="inner">
+        <h1>Daftar</h1>
+        <p class="muted">Kolom bertanda <span class="req">*</span> wajib diisi.</p>
+        <div class="alert alert-error" id="summary" role="alert" tabindex="-1" hidden><i data-ico="alert"></i><p id="summaryText"></p></div>
+        <form id="regForm" novalidate>
+          <div class="field">
+            <label for="name">Nama lengkap <span class="req">*</span></label>
+            <div class="input-icon"><i data-ico="user"></i><input class="input" id="name" type="text" autocomplete="name" required aria-describedby="name-err"></div>
+            <div class="error-text" id="name-err"></div>
+          </div>
+          <div class="field">
+            <label for="email">Email <span class="req">*</span></label>
+            <div class="input-icon"><i data-ico="mail"></i><input class="input" id="email" type="email" autocomplete="email" required aria-describedby="email-err" placeholder="nama@email.com"></div>
+            <div class="error-text" id="email-err"></div>
+          </div>
+          <div class="field">
+            <label for="pw">Password <span class="req">*</span></label>
+            <div class="input-icon"><i data-ico="lock"></i><input class="input" id="pw" type="password" autocomplete="new-password" required aria-describedby="pw-help pw-err" style="padding-right:48px"><button type="button" class="toggle-pw" aria-controls="pw" aria-label="Tampilkan password"><i data-ico="eye"></i></button></div>
+            <div class="pw-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="help" id="pw-help">Minimal 8 karakter. Kombinasikan huruf besar, angka, dan simbol agar lebih kuat.</div>
+            <div class="error-text" id="pw-err"></div>
+          </div>
+          <div class="field">
+            <label for="pw2">Konfirmasi password <span class="req">*</span></label>
+            <div class="input-icon"><i data-ico="lock"></i><input class="input" id="pw2" type="password" autocomplete="new-password" required aria-describedby="pw2-err"></div>
+            <div class="error-text" id="pw2-err"></div>
+          </div>
+          <div class="field">
+            <label class="check"><input type="checkbox" id="agree" aria-describedby="agree-err"> <span>Saya menyetujui <a href="#">ketentuan program</a> dan pemrosesan data pribadi <span class="muted">(teks disediakan organisasi)</span></span></label>
+            <div class="error-text" id="agree-err"></div>
+          </div>
+          <button class="btn btn-primary btn-block btn-lg" type="submit">Buat akun <i data-ico="arrowRight"></i></button>
+        </form>
+        <p class="xs subtle mt-16">Akun baru otomatis berperan sebagai peserta. Akun HR dan departemen dibuat oleh HR.</p>
+      </div>
+    </div>
+  </div>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      var v = function (id) { return document.getElementById(id); };
+      var colors = ['#B91C1C', '#E3A11A', '#1D4ED8', '#166534'];
+      v('pw').addEventListener('input', function () {
+        var p = this.value, s = 0;
+        if (p.length >= 8) s++; if (/[A-Z]/.test(p) && /[a-z]/.test(p)) s++; if (/\d/.test(p)) s++; if (/[^\w]/.test(p)) s++;
+        document.querySelectorAll('.pw-meter i').forEach(function (b, i) { b.style.background = i < s ? colors[s - 1] : ''; });
+      });
+      v('regForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var errs = {};
+        if (!v('name').value.trim()) errs.name = 'Nama wajib diisi.';
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email').value)) errs.email = 'Masukkan email yang valid, contoh nama@email.com.';
+        if (v('pw').value.length < 8) errs.pw = 'Password minimal 8 karakter.';
+        if (!v('pw2').value || v('pw2').value !== v('pw').value) errs.pw2 = 'Konfirmasi password tidak sama.';
+        if (!v('agree').checked) errs.agree = 'Kamu perlu menyetujui ketentuan program.';
+        ['name', 'email', 'pw', 'pw2', 'agree'].forEach(function (k) {
+          v(k + '-err').textContent = errs[k] || '';
+          if (k !== 'agree') v(k).setAttribute('aria-invalid', errs[k] ? 'true' : 'false');
+        });
+        var n = Object.keys(errs).length;
+        if (n) { v('summaryText').textContent = 'Ada ' + n + ' kolom yang perlu diperbaiki sebelum akun dibuat.'; v('summary').hidden = false; v('summary').focus(); return; }
+        NTP.toast('Akun berhasil dibuat (simulasi). Mengarahkan ke dashboard…');
+        setTimeout(function () { location.href = 'peserta/dashboard.html'; }, 900);
+      });
+    })();
+  </script>
+</body>
+</html>

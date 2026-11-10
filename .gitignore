@@ -1,0 +1,17 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Rahasia & konfigurasi lokal (jangan pernah di-commit)
+.env
+.env.*
+config/*.local.php
+*.key
+*.pem
+
+# Upload & log runtime (untuk fase backend)
+storage/
+*.log

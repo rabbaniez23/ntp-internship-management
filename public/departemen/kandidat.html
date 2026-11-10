@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kandidat — Departemen</title>
+  <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body data-role="departemen" data-page="kandidat" data-title="Kandidat">
+<div id="page" hidden>
+  <div class="page-head"><div><ol class="crumbs"><li><a href="dashboard.html">Dashboard</a></li><li>Kandidat</li></ol><h1>Kandidat Departemen IT</h1><p>Hanya lamaran yang memilih Departemen IT.</p></div></div>
+  <div class="card">
+    <div class="tabs" role="tablist" aria-label="Kandidat">
+      <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Perlu keputusan <span class="count">2</span></button>
+      <button role="tab" id="t2" aria-controls="p2">Dalam proses <span class="count">3</span></button>
+      <button role="tab" id="t3" aria-controls="p3">Riwayat</button>
+    </div>
+    <div role="tabpanel" id="p1" aria-labelledby="t1"><div class="table-wrap"><table><thead><tr><th>Kandidat</th><th>Fase</th><th>Versi</th><th>Status HR</th><th>Dikirim</th><th></th></tr></thead><tbody id="r1"></tbody></table></div></div>
+    <div role="tabpanel" id="p2" aria-labelledby="t2" hidden><div class="table-wrap"><table><thead><tr><th>Kandidat</th><th>Status</th><th>Langkah berikutnya</th><th></th></tr></thead><tbody id="r2"></tbody></table></div></div>
+    <div role="tabpanel" id="p3" aria-labelledby="t3" hidden><div class="table-wrap"><table><thead><tr><th>Kandidat</th><th>Hasil</th><th>Tanggal</th></tr></thead><tbody id="r3"></tbody></table></div></div>
+  </div>
+</div>
+<script src="../assets/js/app.js"></script>
+<script>
+  (function () {
+    var p = function (n, sub) { return '<a class="person" href="kandidat-detail.html">' + NTP.avatar(n, 'sm') + '<span><span class="name">' + n + '</span><span class="sub">' + sub + '</span></span></a>'; };
+    var go = '<a class="btn btn-primary btn-sm" href="kandidat-detail.html">Review</a>';
+    document.getElementById('r1').innerHTML =
+      '<tr><td>' + p('Sari Anggraini', 'MAG-2026-0049 · Universitas Demo') + '</td><td>Review berkas</td><td>v2</td><td>' + NTP.badge('approved') + '</td><td>6 Nov 2026</td><td class="text-right">' + go + '</td></tr>' +
+      '<tr><td>' + p('Maya Putri', 'MAG-2026-0044 · Institut Demo') + '</td><td>Keputusan akhir</td><td>v1</td><td>' + NTP.badge('pending') + '</td><td>31 Okt 2026</td><td class="text-right">' + go + '</td></tr>';
+    document.getElementById('r2').innerHTML =
+      '<tr><td>' + p('Rina Maharani', 'MAG-2026-0042') + '</td><td>' + NTP.badge('meeting_scheduled') + '</td><td>Pertemuan 17 Nov, 09.00 WIB</td><td class="text-right"><a class="btn btn-ghost btn-sm" href="kandidat-detail.html">Detail</a></td></tr>' +
+      '<tr><td>' + p('Dewi Lestari', 'MAG-2026-0038') + '</td><td>' + NTP.badge('final_approved') + '</td><td>Menunggu pengesahan HR</td><td class="text-right"><a class="btn btn-ghost btn-sm" href="kandidat-detail.html">Detail</a></td></tr>' +
+      '<tr><td>' + p('Eko Wijaya', 'MAG-2026-0033') + '</td><td>' + NTP.badge('accepted') + '</td><td>Menunggu konfirmasi peserta</td><td class="text-right"><a class="btn btn-ghost btn-sm" href="kandidat-detail.html">Detail</a></td></tr>';
+    document.getElementById('r3').innerHTML =
+      '<tr><td>' + p('Hadi Saputra', 'MAG-2026-0012') + '</td><td>' + NTP.badge('accepted') + '</td><td>20 Agu 2026</td></tr>' +
+      '<tr><td>' + p('Yoga Pratama', 'MAG-2026-0019') + '</td><td>' + NTP.badge('rejected') + '</td><td>2 Sep 2026</td></tr>';
+  })();
+</script>
+</body>
+</html>
