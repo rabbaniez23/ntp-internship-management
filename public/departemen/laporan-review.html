@@ -21,7 +21,7 @@
       <div class="card">
         <div class="card-head"><h2>File kiriman</h2><span class="badge badge-outline no-dot">Versi 1</span></div>
         <div class="file-row"><span class="f-ico">PDF</span><div class="f-body"><div class="f-name">Laporan_M10_Rina.pdf</div><div class="f-meta">1,4 MB · 9 Nov 2026</div></div><a class="btn btn-ghost btn-sm" href="#"><i data-ico="eye" data-cls="ico-sm"></i>Buka</a><a class="btn btn-ghost btn-sm" href="#" aria-label="Unduh"><i data-ico="download" data-cls="ico-sm"></i></a></div>
-        <div class="photo light mt-16" style="aspect-ratio:16/9;border-radius:var(--radius-lg)"><div class="ph"><i data-ico="file"></i>Pratinjau PDF ditampilkan di sini (viewer internal berizin)</div></div>
+        <div class="photo light mt-16" style="aspect-ratio:16/9;border-radius:var(--radius-lg)"><div class="ph"><i data-ico="file"></i>Laporan_M10_Rina.pdf — klik <strong>Buka</strong> untuk membaca laporan</div></div>
         <h3 class="mt-24">Ringkasan dari peserta</h3>
         <p class="muted">Menyelesaikan integrasi endpoint absensi, menulis 12 unit test, dan memperbaiki bug validasi tanggal.</p>
       </div>
@@ -68,7 +68,7 @@
       e.preventDefault();
       if (mode === 'revise' && !$('cm').value.trim()) { $('cm').setAttribute('aria-invalid', 'true'); $('cmErr').textContent = 'Komentar wajib diisi saat meminta revisi.'; $('cm').focus(); return; }
       $('cm').removeAttribute('aria-invalid'); $('cmErr').textContent = '';
-      NTP.toast(mode === 'approve' ? 'Laporan Minggu ke-10 disetujui (simulasi).' : 'Permintaan revisi terkirim ke Rina (simulasi).');
+      NTP.toast(mode === 'approve' ? 'Laporan Minggu ke-10 disetujui.' : 'Permintaan revisi terkirim ke Rina.');
     });
   })();
 </script>

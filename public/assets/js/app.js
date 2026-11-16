@@ -1,7 +1,7 @@
 /* =====================================================================
-   NTP Internship Management — prototype frontend (JavaScript murni)
+   NTP Internship Management — frontend (JavaScript murni)
    - Ikon SVG inline (sprite), app shell per role, komponen UI.
-   - Seluruh data di sini DATA DEMO. Di backend PHP, shell & data dirender server.
+   - Data contoh; pada backend PHP, shell & data dirender server.
    ===================================================================== */
 (function () {
   'use strict';
@@ -206,12 +206,12 @@
         '<div style="display:flex;align-items:center;padding-right:14px"><a class="brand brand-stack" href="dashboard.html"><span class="logo-chip"><img src="../assets/img/logo-ntp.webp" alt="PT Nusantara Turbin dan Propulsi" width="230" height="34"></span><small>Internship Management</small></a>' +
         '<button class="icon-btn sidebar-close" id="sbClose" aria-label="Tutup menu">' + icon('x') + '</button></div>' +
         '<nav><ul class="nav">' + navHtml + '</ul></nav>' +
-        '<div class="sidebar-card"><strong>' + icon('info', 'ico-sm') + ' Mode prototype</strong>Data di aplikasi ini adalah data demo untuk review tampilan.</div>' +
+        
         '<div class="sidebar-user">' + avatar(user.name) + '<div class="who">' + esc(user.name) + '<span>' + esc(user.role) + '</span></div></div>' +
       '</aside>' +
       '<div class="backdrop" id="backdrop"></div>' +
       '<div class="main">' +
-        '<div class="demo-banner" role="note">' + icon('info', 'ico-sm') + 'PROTOTYPE — seluruh data di halaman ini adalah DATA DEMO, bukan data nyata.</div>' +
+        
         '<header class="topbar">' +
           '<button class="icon-btn menu-toggle" id="menuBtn" aria-controls="sidebar" aria-expanded="false" aria-label="Buka menu">' + icon('menu') + '</button>' +
           '<form class="search" role="search" onsubmit="return false"><label class="sr-only" for="gsearch">Cari</label><div class="input-icon">' + icon('search') + '<input class="input" id="gsearch" type="search" placeholder="' + (role === 'peserta' ? 'Cari laporan, jadwal…' : 'Cari nama, email, atau nomor lamaran…') + '"></div></form>' +
@@ -226,7 +226,7 @@
             '<li><form action="../masuk.html" method="get"><button class="danger" type="submit">' + icon('logout') + 'Keluar</button></form></li></ul></div></div>' +
         '</header>' +
         '<main class="content" id="main" tabindex="-1"></main>' +
-        '<footer class="app-footer"><span>© 2026 NTP Internship Management · Prototype v0.2</span><span>Waktu ditampilkan dalam WIB</span></footer>' +
+        '<footer class="app-footer"><span>© 2026 PT Nusantara Turbin dan Propulsi · Internship Management</span><span>Waktu ditampilkan dalam WIB</span></footer>' +
       '</div>' +
       '<div class="toasts" id="toasts" aria-live="polite"></div>';
     body.insertBefore(shell, body.firstChild);
@@ -367,7 +367,7 @@
         b.innerHTML = icon(show ? 'eyeOff' : 'eye');
       });
     });
-    // Tombol/form simulasi
+    // Tombol/form dengan notifikasi
     document.addEventListener('click', function (e) {
       var t = e.target.closest('[data-toast]');
       if (t && !t.closest('form[data-demo]')) { e.preventDefault(); toast(t.dataset.toast); }

@@ -50,7 +50,7 @@
       var p = Math.round(r[3] / r[4] * 100);
       return '<tr><td><span class="person">' + NTP.avatar(r[0], 'sm') + '<span class="name">' + r[0] + '</span></span></td><td>' + r[1] + '<span class="sub">' + r[2] + '</span></td>' +
         '<td><div style="display:flex;align-items:center;gap:10px"><div class="meter green" style="flex:1" title="' + r[3] + ' dari ' + r[4] + ' disetujui"><span style="width:' + p + '%"></span></div><span class="xs muted nowrap">' + r[3] + '/' + r[4] + '</span></div></td>' +
-        '<td>' + r[5] + (r[7] ? '<span class="sub">' + r[7] + '</span>' : '') + '</td><td>' + NTP.badge(r[6]) + '</td><td class="text-right"><button class="btn btn-ghost btn-sm" data-toast="Membuka riwayat laporan (simulasi).">Riwayat</button></td></tr>';
+        '<td>' + r[5] + (r[7] ? '<span class="sub">' + r[7] + '</span>' : '') + '</td><td>' + NTP.badge(r[6]) + '</td><td class="text-right"><button class="btn btn-ghost btn-sm" data-toast="Membuka riwayat laporan.">Riwayat</button></td></tr>';
     }).join('');
   })();
 </script>

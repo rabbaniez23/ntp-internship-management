@@ -14,15 +14,6 @@
       <h1>Dashboard</h1>
       <p>Selasa, 10 November 2026</p>
     </div>
-    <div class="actions">
-      <div>
-        <span class="xs subtle strong" style="display:block;margin-bottom:6px">PRATINJAU STATE (PROTOTYPE)</span>
-        <div class="segmented" data-toggle id="stateSwitch">
-          <button type="button" data-value="seleksi" aria-pressed="true"><i data-ico="file" data-cls="ico-sm"></i>Masa seleksi</button>
-          <button type="button" data-value="aktif" aria-pressed="false"><i data-ico="briefcase" data-cls="ico-sm"></i>Magang aktif</button>
-        </div>
-      </div>
-    </div>
   </div>
 
   <!-- ============ P-01 Dashboard sebelum diterima ============ -->
@@ -93,7 +84,6 @@
 
   <!-- ============ P-06 Dashboard aktif ============ -->
   <section data-panel="aktif" class="stack" hidden>
-    <div class="alert alert-info"><i data-ico="info"></i><p>Simulasi tampilan saat magang aktif — contoh periode <strong>1 September – 30 November 2026</strong>.</p></div>
     <div class="welcome">
       <div class="welcome-row">
         <div>
@@ -132,7 +122,7 @@
           <div class="kv"><span>Pembimbing</span><span>Bayu Pratama</span></div>
           <div class="kv"><span>Periode</span><span>1 Sep – 30 Nov 2026</span></div>
           <div class="kv"><span>Status</span><span data-status="active"></span></div>
-          <a class="btn btn-ghost btn-block mt-16" href="magang.html">Detail magang</a>
+          <a class="btn btn-ghost btn-block mt-16" href="magang.html#aktif">Detail magang</a>
         </div>
         <div class="card">
           <h3>Laporan akhir</h3>
@@ -151,14 +141,13 @@
     document.getElementById('weeks').innerHTML = st.map(function (s, i) {
       return '<a class="week ' + s + '" href="' + (s ? 'laporan-form.html' : '#') + '" title="Minggu ke-' + (i + 1) + ': ' + lbl[s] + '" aria-label="Minggu ke-' + (i + 1) + ', ' + lbl[s] + '" style="text-decoration:none">' + (i + 1) + '</a>';
     }).join('');
-    document.addEventListener('ntp:ready', function () {
-      var sw = document.getElementById('stateSwitch');
-      function show(v) { document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== v; }); }
-      sw.addEventListener('change', function (e) { show(e.detail); try { localStorage.setItem('ntp-state', e.detail); } catch (x) {} });
-      var saved; try { saved = localStorage.getItem('ntp-state'); } catch (x) {}
-      if (location.hash === '#aktif') saved = 'aktif';
-      if (saved === 'aktif') sw.querySelector('[data-value=aktif]').click();
-    });
+    // Tampilan dashboard mengikuti status peserta. Tampilan magang aktif: dashboard.html#aktif
+    function show() {
+      var v = location.hash === '#aktif' ? 'aktif' : 'seleksi';
+      document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== v; });
+    }
+    show();
+    window.addEventListener('hashchange', show);
   })();
 </script>
 </body>

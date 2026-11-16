@@ -43,7 +43,7 @@
   </div>
 
   <dialog class="modal" id="newDlg" aria-labelledby="nT">
-    <form method="dialog" data-confirm="Pertemuan dijadwalkan (simulasi). Undangan dikirim ke peserta dan departemen.">
+    <form method="dialog" data-confirm="Pertemuan dijadwalkan. Undangan dikirim ke peserta dan departemen.">
       <div class="modal-head"><span class="m-ico"><i data-ico="calendar"></i></span><div><h2 id="nT">Jadwalkan pertemuan</h2><p>Hanya untuk lamaran dengan berkas yang sudah disetujui kedua pihak.</p></div><button type="button" class="icon-btn" data-close aria-label="Tutup"><i data-ico="x"></i></button></div>
       <div class="modal-body">
         <div class="field"><label for="nApp">Lamaran</label><select class="input" id="nApp"><option>MAG-2026-0044 · Maya Putri · IT</option></select><div class="help">Lamaran lain belum memenuhi syarat.</div></div>
@@ -74,7 +74,7 @@
     document.getElementById('upcoming').innerHTML = up.map(function (m) {
       return '<li><div class="meeting" style="flex:1;min-width:260px"><div class="date-tile"><div class="mo">Nov</div><div class="dy">' + m[0] + '</div><div class="wk">' + m[1] + '</div></div><div class="m-body"><strong>' + m[2] + '</strong> <span class="muted">· ' + m[3] + '</span><div class="m-meta"><span>' + NTP.icon('clock', 'ico-sm') + m[4] + ' WIB</span><span>' + NTP.icon(m[5], 'ico-sm') + m[6] + '</span></div>' +
         '<div class="small" style="display:flex;flex-wrap:wrap;gap:8px 16px"><span>HR ' + resp(m[7][0]) + '</span><span>Dept ' + resp(m[7][1]) + '</span><span>Peserta ' + resp(m[7][2]) + '</span></div></div></div>' +
-        '<div class="btn-row"><button class="btn btn-ghost btn-sm" data-toast="Jadwal ulang: semua respons kehadiran akan direset (simulasi).">' + NTP.icon('refresh', 'ico-sm') + 'Jadwal ulang</button><button class="btn btn-secondary btn-sm" data-toast="Pertemuan ditandai selesai (simulasi).">Tandai selesai</button></div></li>';
+        '<div class="btn-row"><button class="btn btn-ghost btn-sm" data-toast="Jadwal ulang: semua respons kehadiran akan direset.">' + NTP.icon('refresh', 'ico-sm') + 'Jadwal ulang</button><button class="btn btn-secondary btn-sm" data-toast="Pertemuan ditandai selesai.">Tandai selesai</button></div></li>';
     }).join('');
     document.querySelector('#p2 .list').innerHTML =
       '<li><span class="person">' + NTP.avatar('Lukman Hakim') + '<span><span class="name">Lukman Hakim</span><span class="sub">Departemen SDM meminta jadwal lain · 16 Nov</span></span></span><button class="btn btn-primary btn-sm" data-modal="newDlg">Jadwalkan ulang</button></li>' +

@@ -52,9 +52,9 @@
               <div class="meter gold mt-8"><span style="width:95%"></span></div>
             </div>
           </div>
-          <p class="xs subtle mt-8"><i data-ico="info" data-cls="ico-sm"></i> Angka pratinjau bukan jaminan — kuota dikunci secara atomik saat tombol “Sahkan penerimaan” diproses server.</p>
+          <p class="xs subtle mt-8"><i data-ico="info" data-cls="ico-sm"></i> Angka pratinjau dapat berubah. Kuota dipastikan saat tombol “Sahkan penerimaan” ditekan.</p>
           <hr>
-          <div class="btn-row"><button type="button" class="btn btn-primary btn-lg" data-modal="confirmDlg"><i data-ico="shield"></i>Sahkan penerimaan</button><button type="button" class="btn btn-ghost" data-toast="Simulasi: kuota penuh → kandidat tetap “lolos seleksi · menunggu kuota”.">Simulasikan kuota penuh</button></div>
+          <div class="btn-row"><button type="button" class="btn btn-primary btn-lg" data-modal="confirmDlg"><i data-ico="shield"></i>Sahkan penerimaan</button></div>
         </form>
       </div>
     </div>
@@ -75,7 +75,7 @@
   </div>
 
   <dialog class="modal" id="confirmDlg" aria-labelledby="cT">
-    <form method="dialog" data-confirm="Penerimaan Dewi Lestari disahkan (simulasi). Kuota IT 2027: 19/20. Menunggu konfirmasi peserta.">
+    <form method="dialog" data-confirm="Penerimaan Dewi Lestari disahkan. Kuota IT 2027: 19/20. Menunggu konfirmasi peserta.">
       <div class="modal-head"><span class="m-ico"><i data-ico="shield"></i></span><div><h2 id="cT">Sahkan penerimaan Dewi Lestari?</h2><p>Tindakan ini memakai <strong>1 kuota global 2027</strong> dan <strong>1 kuota Departemen IT 2027</strong>. Jatah tidak kembali walaupun magang selesai.</p></div><button type="button" class="icon-btn" data-close aria-label="Tutup"><i data-ico="x"></i></button></div>
       <div class="modal-body">
         <div class="kv"><span>Periode</span><span>4 Jan – 3 Apr 2027</span></div>
@@ -92,7 +92,7 @@
     var rows = [
       ['Eko Wijaya', 'IT', 'Bayu Pratama', '4 Jan – 3 Apr 2027', '2027', 'pending_confirmation'],
       ['Nina Kartika', 'Keuangan', 'Sinta Maharani', '11 Jan – 10 Apr 2027', '2027', 'scheduled'],
-      ['Rina Maharani*', 'IT', 'Bayu Pratama', '1 Sep – 30 Nov 2026', '2026', 'active'],
+      ['Rina Maharani', 'IT', 'Bayu Pratama', '1 Sep – 30 Nov 2026', '2026', 'active'],
       ['Hadi Saputra', 'IT', 'Bayu Pratama', '15 Sep – 14 Des 2026', '2026', 'active'],
       ['Indah Purnama', 'Pemasaran', 'Nadia Rahma', '6 Okt 2026 – 5 Jan 2027', '2026', 'active'],
       ['Joko Susilo', 'IT', 'Rahmat Hidayat', '13 Okt 2026 – 12 Jan 2027', '2026', 'active'],
@@ -100,8 +100,8 @@
       ['Reza Fahlevi', 'Keuangan', 'Sinta Maharani', '1 Jul – 30 Sep 2026', '2026', 'completed']
     ];
     document.getElementById('plRows').innerHTML = rows.map(function (r) {
-      return '<tr><td><span class="person">' + NTP.avatar(r[0], 'sm') + '<span class="name">' + r[0] + '</span></span></td><td>' + r[1] + '</td><td>' + r[2] + '</td><td class="nowrap">' + r[3] + '</td><td>' + r[4] + '</td><td>' + NTP.badge(r[5]) + '</td><td class="text-right"><button class="btn btn-ghost btn-sm" data-toast="Detail penempatan belum tersedia di prototype.">Detail</button></td></tr>';
-    }).join('') + '<tr><td colspan="7" class="xs subtle">* Contoh data simulasi state “magang aktif”.</td></tr>';
+      return '<tr><td><span class="person">' + NTP.avatar(r[0], 'sm') + '<span class="name">' + r[0] + '</span></span></td><td>' + r[1] + '</td><td>' + r[2] + '</td><td class="nowrap">' + r[3] + '</td><td>' + r[4] + '</td><td>' + NTP.badge(r[5]) + '</td><td class="text-right"><button class="btn btn-ghost btn-sm">Detail</button></td></tr>';
+    }).join('');
   })();
 </script>
 </body>

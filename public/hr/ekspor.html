@@ -44,18 +44,18 @@
 </div>
 <script src="../assets/js/app.js"></script>
 <script>
-  // Prototype: hasilkan CSV dari data demo di browser. Di backend, CSV dibuat server dengan pemeriksaan izin.
+  // CSV dibuat di browser dari data contoh. Di backend, CSV dibuat server dengan pemeriksaan izin.
   document.getElementById('expForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var rows = [['no_lamaran', 'nama', 'departemen', 'status', 'diajukan'],
-      ['MAG-2026-0051', 'Budi Santoso (DEMO)', 'Keuangan', 'submitted', '2026-11-08'],
-      ['MAG-2026-0049', 'Sari Anggraini (DEMO)', 'IT', 'under_review', '2026-11-06'],
-      ['MAG-2026-0042', 'Rina Maharani (DEMO)', 'IT', 'meeting_scheduled', '2026-10-27']];
+      ['MAG-2026-0051', 'Budi Santoso', 'Keuangan', 'submitted', '2026-11-08'],
+      ['MAG-2026-0049', 'Sari Anggraini', 'IT', 'under_review', '2026-11-06'],
+      ['MAG-2026-0042', 'Rina Maharani', 'IT', 'meeting_scheduled', '2026-10-27']];
     var csv = '﻿' + rows.map(function (r) { return r.join(';'); }).join('\r\n');
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-    a.download = 'lamaran_2027_DEMO.csv'; document.body.appendChild(a); a.click(); a.remove();
-    NTP.toast('CSV demo diunduh.');
+    a.download = 'lamaran_2027.csv'; document.body.appendChild(a); a.click(); a.remove();
+    NTP.toast('CSV berhasil diunduh.');
   });
 </script>
 </body>

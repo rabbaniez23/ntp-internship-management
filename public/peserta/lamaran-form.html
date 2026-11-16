@@ -34,7 +34,7 @@
         <div class="form-grid mt-16">
           <div class="field"><label for="f-name">Nama lengkap <span class="req">*</span></label><input class="input" id="f-name" value="Rina Maharani" required></div>
           <div class="field"><label for="f-phone">No. HP aktif <span class="req">*</span></label><input class="input" id="f-phone" type="tel" value="0812-0000-0042" required></div>
-          <div class="field"><label for="f-campus">Kampus <span class="req">*</span></label><input class="input" id="f-campus" value="Universitas Demo Nusantara" required></div>
+          <div class="field"><label for="f-campus">Kampus <span class="req">*</span></label><input class="input" id="f-campus" value="Universitas Nusantara Raya" required></div>
           <div class="field"><label for="f-major">Program studi <span class="req">*</span></label><input class="input" id="f-major" value="S1 Teknik Informatika" required></div>
           <div class="field"><label for="f-sem">Semester</label><select class="input" id="f-sem"><option>5</option><option>6</option><option selected>7</option><option>8</option></select></div>
           <div class="field"><label for="f-nim">NIM</label><input class="input" id="f-nim" value="2022010042"></div>
@@ -90,7 +90,7 @@
       <div class="btn-row" style="justify-content:space-between">
         <button type="button" class="btn btn-ghost" id="prevBtn" disabled><i data-ico="arrowLeft"></i>Sebelumnya</button>
         <div class="btn-row">
-          <button type="button" class="btn btn-secondary" data-toast="Draf tersimpan (simulasi prototype).">Simpan draf</button>
+          <button type="button" class="btn btn-secondary" data-toast="Draf tersimpan.">Simpan draf</button>
           <button type="button" class="btn btn-primary" id="nextBtn">Lanjut <i data-ico="arrowRight"></i></button>
           <button type="submit" class="btn btn-primary" id="sendBtn" hidden><i data-ico="send"></i>Kirim lamaran</button>
         </div>
@@ -178,7 +178,7 @@
       if (missing.length) { NTP.toast('Lengkapi berkas wajib: ' + missing.join(', ') + '.', 'error'); return; }
       if (!$('f-agree').checked) { $('agreeErr').textContent = 'Centang pernyataan terlebih dahulu.'; return; }
       $('agreeErr').textContent = '';
-      NTP.toast('Lamaran terkirim (simulasi). HR dan departemen akan meninjau berkasmu.');
+      NTP.toast('Lamaran terkirim. HR dan departemen akan meninjau berkasmu.');
     });
     duration();
   })();

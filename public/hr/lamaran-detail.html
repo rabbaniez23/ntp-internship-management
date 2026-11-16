@@ -33,7 +33,7 @@
       <div role="tabpanel" id="p1" aria-labelledby="t1">
         <div class="grid grid-2">
           <div><h3>Data diri</h3><dl class="dl">
-            <dt>Email</dt><dd>andi@demo.test</dd><dt>No. HP</dt><dd>0813-0000-0047</dd><dt>Kampus</dt><dd>Politeknik Demo</dd><dt>Program studi</dt><dd>D4 Bisnis Digital</dd><dt>Semester</dt><dd>7</dd></dl></div>
+            <dt>Email</dt><dd>andi@demo.test</dd><dt>No. HP</dt><dd>0813-0000-0047</dd><dt>Kampus</dt><dd>Politeknik Cendekia Nusantara</dd><dt>Program studi</dt><dd>D4 Bisnis Digital</dd><dt>Semester</dt><dd>7</dd></dl></div>
           <div><h3>Pengajuan</h3><dl class="dl">
             <dt>Departemen</dt><dd>Pemasaran</dd><dt>Periode usulan</dt><dd>1 Feb – 30 Apr 2027</dd><dt>Durasi</dt><dd>3 bulan kalender ✓</dd><dt>Tahun kuota</dt><dd>2027</dd></dl></div>
         </div>
@@ -43,7 +43,7 @@
       </div>
 
       <div role="tabpanel" id="p2" aria-labelledby="t2" hidden>
-        <div class="alert alert-info"><i data-ico="shield"></i><p>File privat — dibuka melalui endpoint berizin. Jangan mengunduh ke perangkat publik.</p></div>
+        <div class="alert alert-info"><i data-ico="shield"></i><p>Berkas bersifat rahasia dan hanya dapat dibuka oleh HR serta departemen terkait. Jangan mengunduh ke perangkat umum.</p></div>
         <div class="file-row"><span class="f-ico">PDF</span><div class="f-body"><div class="f-name">CV_Andi_Kurniawan.pdf</div><div class="f-meta">388 KB · v1 · 5 Nov 2026</div></div><a class="btn btn-ghost btn-sm" href="#"><i data-ico="eye" data-cls="ico-sm"></i>Lihat</a><a class="btn btn-ghost btn-sm" href="#" aria-label="Unduh"><i data-ico="download" data-cls="ico-sm"></i></a></div>
         <div class="file-row"><span class="f-ico">PDF</span><div class="f-body"><div class="f-name">Surat_Pengantar.pdf</div><div class="f-meta">204 KB · v1 · 5 Nov 2026</div></div><a class="btn btn-ghost btn-sm" href="#"><i data-ico="eye" data-cls="ico-sm"></i>Lihat</a><a class="btn btn-ghost btn-sm" href="#" aria-label="Unduh"><i data-ico="download" data-cls="ico-sm"></i></a></div>
         <div class="file-row"><span class="f-ico">PDF</span><div class="f-body"><div class="f-name">Transkrip.pdf</div><div class="f-meta">602 KB · v1 · 5 Nov 2026</div></div><a class="btn btn-ghost btn-sm" href="#"><i data-ico="eye" data-cls="ico-sm"></i>Lihat</a><a class="btn btn-ghost btn-sm" href="#" aria-label="Unduh"><i data-ico="download" data-cls="ico-sm"></i></a></div>
@@ -75,7 +75,7 @@
         <div class="thread">
           <div class="comment"><span class="avatar sm c4" aria-hidden="true">NR</span><div class="bubble"><div class="c-meta"><strong>Nadia Rahma</strong> · Dept. Pemasaran · 8 Nov 2026</div>Portofolio konten media sosialnya cukup kuat, cocok untuk tim konten.</div></div>
         </div>
-        <form class="mt-16" data-demo="Catatan internal tersimpan (simulasi).">
+        <form class="mt-16" data-demo="Catatan internal tersimpan.">
           <label class="sr-only" for="note">Catatan internal</label>
           <textarea class="input" id="note" placeholder="Tulis catatan internal…"></textarea>
           <button class="btn btn-secondary mt-8" type="submit">Simpan catatan</button>
@@ -110,21 +110,21 @@
   </div>
 
   <dialog class="modal" id="approveDlg" aria-labelledby="apT">
-    <form method="dialog" data-confirm="Berkas Andi Kurniawan disetujui HR (simulasi). Lamaran siap dijadwalkan pertemuan.">
+    <form method="dialog" data-confirm="Berkas Andi Kurniawan disetujui HR. Lamaran siap dijadwalkan pertemuan.">
       <div class="modal-head"><span class="m-ico green"><i data-ico="checkCircle"></i></span><div><h2 id="apT">Setujui berkas versi 1?</h2><p>Departemen sudah menyetujui. Setelah HR menyetujui, status menjadi <strong>Berkas disetujui</strong> dan pertemuan dapat dijadwalkan.</p></div><button type="button" class="icon-btn" data-close aria-label="Tutup"><i data-ico="x"></i></button></div>
       <div class="modal-body"><div class="field mb-0"><label for="apNote">Catatan untuk peserta <span class="muted small">(opsional)</span></label><textarea class="input" id="apNote"></textarea></div></div>
       <div class="modal-foot"><button type="button" class="btn btn-ghost" data-close>Batal</button><button type="submit" class="btn btn-primary">Setujui berkas</button></div>
     </form>
   </dialog>
   <dialog class="modal" id="revDlg" aria-labelledby="rvT">
-    <form method="dialog" data-confirm="Permintaan revisi terkirim ke peserta (simulasi).">
+    <form method="dialog" data-confirm="Permintaan revisi terkirim ke peserta.">
       <div class="modal-head"><span class="m-ico"><i data-ico="edit"></i></span><div><h2 id="rvT">Minta revisi berkas</h2><p>Peserta akan mengunggah versi baru. Kedua pihak meninjau ulang versi tersebut.</p></div><button type="button" class="icon-btn" data-close aria-label="Tutup"><i data-ico="x"></i></button></div>
       <div class="modal-body"><div class="field mb-0"><label for="rvReason">Alasan revisi (terlihat peserta) <span class="req">*</span></label><textarea class="input" id="rvReason" data-required placeholder="Contoh: Transkrip belum dilegalisir kampus."></textarea><div class="error-text"></div></div></div>
       <div class="modal-foot"><button type="button" class="btn btn-ghost" data-close>Batal</button><button type="submit" class="btn btn-primary">Kirim permintaan revisi</button></div>
     </form>
   </dialog>
   <dialog class="modal" id="rejDlg" aria-labelledby="rjT">
-    <form method="dialog" data-confirm="Lamaran ditolak (simulasi). Peserta menerima notifikasi beserta alasannya.">
+    <form method="dialog" data-confirm="Lamaran ditolak. Peserta menerima notifikasi beserta alasannya.">
       <div class="modal-head"><span class="m-ico red"><i data-ico="alert"></i></span><div><h2 id="rjT">Tolak lamaran Andi Kurniawan?</h2><p>Penolakan bersifat final dan menghentikan lamaran MAG-2026-0047, meskipun departemen telah menyetujui.</p></div><button type="button" class="icon-btn" data-close aria-label="Tutup"><i data-ico="x"></i></button></div>
       <div class="modal-body"><div class="field mb-0"><label for="rjReason">Alasan penolakan (terlihat peserta) <span class="req">*</span></label><textarea class="input" id="rjReason" data-required></textarea><div class="error-text"></div></div></div>
       <div class="modal-foot"><button type="button" class="btn btn-ghost" data-close>Batal</button><button type="submit" class="btn btn-danger">Tolak lamaran</button></div>

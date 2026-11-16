@@ -86,7 +86,7 @@
         });
         var n = Object.keys(errs).length;
         if (n) { v('summaryText').textContent = 'Ada ' + n + ' kolom yang perlu diperbaiki sebelum akun dibuat.'; v('summary').hidden = false; v('summary').focus(); return; }
-        NTP.toast('Akun berhasil dibuat (simulasi). Mengarahkan ke dashboard…');
+        NTP.toast('Akun berhasil dibuat. Mengarahkan ke dashboard…');
         setTimeout(function () { location.href = 'peserta/dashboard.html'; }, 900);
       });
     })();

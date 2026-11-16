@@ -14,7 +14,7 @@
       <div>
         <ol class="crumbs"><li><a href="dashboard.html">Dashboard</a></li><li><a href="kandidat.html">Kandidat</a></li><li>MAG-2026-0049</li></ol>
         <h1>Sari Anggraini</h1>
-        <p>S1 Sistem Informasi · Universitas Demo · usulan 1 Feb – 30 Apr 2027</p>
+        <p>S1 Sistem Informasi · Universitas Nusantara Raya · usulan 1 Feb – 30 Apr 2027</p>
       </div>
     </div>
     <span data-status="under_review"></span>
@@ -34,7 +34,7 @@
         <div class="file-row"><span class="f-ico">PDF</span><div class="f-body"><div class="f-name">Transkrip.pdf</div><div class="f-meta">518 KB · v1</div></div><a class="btn btn-ghost btn-sm" href="#"><i data-ico="eye" data-cls="ico-sm"></i>Lihat</a></div>
       </div>
       <div role="tabpanel" id="p2" aria-labelledby="t2" hidden>
-        <dl class="dl"><dt>Email</dt><dd>sari@demo.test</dd><dt>Kampus</dt><dd>Universitas Demo</dd><dt>Program studi</dt><dd>S1 Sistem Informasi · semester 7</dd><dt>Periode usulan</dt><dd>1 Feb – 30 Apr 2027</dd></dl>
+        <dl class="dl"><dt>Email</dt><dd>sari@demo.test</dd><dt>Kampus</dt><dd>Universitas Nusantara Raya</dd><dt>Program studi</dt><dd>S1 Sistem Informasi · semester 7</dd><dt>Periode usulan</dt><dd>1 Feb – 30 Apr 2027</dd></dl>
         <hr><h3>Motivasi</h3><p class="muted">Ingin terlibat dalam pengembangan sistem informasi internal dan analisis kebutuhan pengguna.</p>
       </div>
       <div role="tabpanel" id="p3" aria-labelledby="t3" hidden>
@@ -94,9 +94,9 @@
       if (v !== 'approve' && !reason.value.trim()) { reason.setAttribute('aria-invalid', 'true'); $('reasonErr').textContent = 'Alasan wajib diisi untuk revisi atau penolakan.'; reason.focus(); return; }
       reason.removeAttribute('aria-invalid'); $('reasonErr').textContent = '';
       if (v === 'reject') { $('rejDlg').showModal(); return; }
-      NTP.toast(v === 'approve' ? 'Berkas disetujui Departemen IT (simulasi). Lamaran siap dijadwalkan pertemuan oleh HR.' : 'Permintaan revisi terkirim ke peserta (simulasi).');
+      NTP.toast(v === 'approve' ? 'Berkas disetujui Departemen IT. Lamaran siap dijadwalkan pertemuan oleh HR.' : 'Permintaan revisi terkirim ke peserta.');
     });
-    $('rejForm').addEventListener('submit', function (e) { e.preventDefault(); $('rejDlg').close(); NTP.toast('Lamaran ditolak (simulasi). Peserta menerima alasan penolakan.'); });
+    $('rejForm').addEventListener('submit', function (e) { e.preventDefault(); $('rejDlg').close(); NTP.toast('Lamaran ditolak. Peserta menerima alasan penolakan.'); });
   })();
 </script>
 </body>
