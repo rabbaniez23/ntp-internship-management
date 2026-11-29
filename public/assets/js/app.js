@@ -233,15 +233,20 @@
     document.getElementById('main').appendChild(content);
     content.hidden = false;
 
+  }
+
+  /* ---------- Drawer sidebar (shell dari server maupun buildShell) ---------- */
+  function initDrawer() {
     // Drawer: aria-expanded, Escape menutup, fokus kembali ke pemicu.
     var btn = document.getElementById('menuBtn'), sb = document.getElementById('sidebar'), bd = document.getElementById('backdrop');
+    if (!btn || !sb || !bd) return;
     function setOpen(open) {
       sb.classList.toggle('open', open); bd.classList.toggle('open', open);
       btn.setAttribute('aria-expanded', String(open));
       if (open) sb.querySelector('.nav a').focus(); else btn.focus();
     }
     btn.addEventListener('click', function () { setOpen(!sb.classList.contains('open')); });
-    document.getElementById('sbClose').addEventListener('click', function () { setOpen(false); });
+    var sbc = document.getElementById('sbClose'); if (sbc) sbc.addEventListener('click', function () { setOpen(false); });
     bd.addEventListener('click', function () { setOpen(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sb.classList.contains('open')) setOpen(false); });
     // Focus trap sederhana untuk drawer
@@ -433,7 +438,10 @@
     document.querySelectorAll('[data-status]').forEach(function (el) { el.outerHTML = badge(el.dataset.status); });
     document.querySelectorAll('[data-avatar]').forEach(function (el) { el.outerHTML = avatar(el.dataset.avatar, el.dataset.size); });
     hydrateIcons();
-    initPopovers(); initModals(); initTabs(); initDropzones(); initMisc();
+    initDrawer(); initPopovers(); initModals(); initTabs(); initDropzones(); initMisc();
+    document.querySelectorAll('form[data-noop]').forEach(function (f) { f.addEventListener('submit', function (e) { e.preventDefault(); }); });
+    document.querySelectorAll('template[data-flash]').forEach(function (t) { toast(t.content.textContent.trim(), t.dataset.flash === 'error' ? 'error' : ''); });
+    document.querySelectorAll('[data-confirm-submit]').forEach(function (b) { b.addEventListener('click', function (e) { var d = document.getElementById(b.dataset.confirmSubmit); if (d && d.showModal) { e.preventDefault(); d._trigger = b; d.showModal(); } }); });
     document.dispatchEvent(new CustomEvent('ntp:ready'));
   });
 })();

@@ -108,7 +108,7 @@ Bangun sistem rekrutmen dan pengelolaan magang sesuai paket spesifikasi ini. Uta
 - PHP native: tidak menggunakan Laravel, CodeIgniter, Symfony, atau framework backend lain.
 - Frontend HTML semantik, CSS biasa, dan JavaScript murni. Tidak menggunakan React, Vue, Next.js, Angular, Bootstrap, atau Tailwind sebagai default.
 - Jangan membuat SPA, server Node.js, microservices, GraphQL, JWT, atau build pipeline frontend untuk kebutuhan versi pertama.
-- Target teknis sementara PHP 8.4+ yang masih didukung dan MySQL 8.4/InnoDB; pastikan versi aktual pada server pembimbing sebelum instalasi. Jangan menganggap MariaDB identik dengan MySQL.
+- Target teknis PHP 8.3+ dan MySQL 8.4/InnoDB atau MariaDB 10.11 (keputusan C-14); pastikan versi aktual pada server pembimbing sebelum instalasi. Jangan menganggap MariaDB identik dengan MySQL: SQL dibatasi pada fitur yang sama di keduanya.
 - Gunakan PDO dengan driver MySQL dan prepared statements. Tidak memerlukan ORM atau package manager untuk kode aplikasi inti.
 - Session PHP untuk autentikasi. Role dan scope objek diverifikasi pada server untuk setiap request, termasuk download.
 - HTML dirender di server; JavaScript menambah kemudahan. Form inti tetap berjalan tanpa JavaScript.

@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
-# Jalankan di hp-server untuk memperbarui website ke versi terbaru di GitHub.
-#   ssh hp-server 'bash ~/apps/ntp-internship-management/deploy/update.sh'
+# Update aplikasi di server (tanpa sudo): ambil kode terbaru, cek lingkungan, jalankan migration.
+#   cd ~/apps/ntp-internship-management && bash deploy/update.sh
+# OPcache memeriksa perubahan file otomatis, jadi php-fpm tidak perlu di-restart.
 set -euo pipefail
-cd "$HOME/apps/ntp-internship-management"
+cd "$(dirname "$0")/.."
+
 git pull --ff-only
-systemctl --user restart ntp-internship
-systemctl --user --no-pager status ntp-internship | head -5
+php scripts/check-env.php
+php scripts/migrate.php
+echo "Update selesai: $(git log --oneline -1)"
