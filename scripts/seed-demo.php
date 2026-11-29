@@ -202,6 +202,7 @@ foreach ([
     ['Kartika Sari', 'kartika@demo.test', ['0812-6666-0041', 'Universitas Pelita Bangsa', 'S1 Ilmu Komunikasi', 'S1'], 'PMS', '2027-02-08', '2027-05-07', '2026-10-26 10:00', $nadia],
     ['Gita Permata', 'gita@demo.test', ['0812-7777-0040', 'Politeknik Cendekia Nusantara', 'D3 Akuntansi', 'D3'], 'KEU', '2027-01-25', '2027-04-24', '2026-10-24 08:45', $sinta],
 ] as [$name, $email, $profile, $dept, $start, $end, $when, $reviewer]) {
+    $later ??= [];
     $at((new DateTimeImmutable($when))->modify('-5 days')->format('Y-m-d H:i'));
     $u = $participant($name, $email, $profile);
     $at($when);
@@ -211,6 +212,7 @@ foreach ([
     $decide($hr, $id, 'approved');
     $at((new DateTimeImmutable($when))->modify('+3 days')->format('Y-m-d H:i'));
     $decide($reviewer, $id, 'approved');
+    $later[$email] = [$u, $id];
 }
 
 // Fina — ditolak HR. Galih — membatalkan lamaran. Dewi — masih draf.
@@ -234,8 +236,13 @@ $at('2026-11-10 09:00');
 $dewi = $participant('Dewi Lestari', 'dewi@demo.test', ['0812-1212-0038', 'Institut Teknologi Cendekia', 'S1 Teknik Informatika', 'S1']);
 $draft($dewi, 'IT', '2027-03-01', '2027-05-31', 'Ingin belajar DevOps dan infrastruktur.');
 
+// Fase 3–5: pertemuan, penempatan, magang aktif, laporan, penyelesaian.
+require __DIR__ . '/demo/lifecycle.php';
+
 Clock::freeze(null);
 
 $count = (int) Db::value('SELECT COUNT(*) FROM applications');
 echo "Selesai: {$count} lamaran, akun demo @demo.test (password: " . DEMO_PASSWORD . ").\n";
-echo "  HR          : hr@demo.test\n  Departemen  : dept@demo.test (IT), nadia@demo.test, sinta@demo.test, dimas@demo.test\n  Peserta     : peserta@demo.test (Rina Maharani) dan lainnya\n";
+echo "  HR          : hr@demo.test\n  Departemen  : dept@demo.test (IT), rahmat@demo.test, nadia@demo.test, sinta@demo.test, dimas@demo.test\n";
+echo "  Peserta     : peserta@demo.test (Rina, pertemuan terjadwal), hadi@demo.test (magang aktif), putri@demo.test (menunggu penyelesaian),\n";
+echo "                maya@demo.test (konfirmasi penempatan), reza@demo.test (selesai), dan lainnya\n";

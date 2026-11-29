@@ -82,7 +82,7 @@ final class Menu
     {
         return match ($user['role']) {
             'hr'         => (int) $user['can_manage_accounts'] === 1 ? 'HR Pengelola' : 'HR',
-            'department' => 'Departemen · ' . ($user['department_name'] ?? ''),
+            'department' => str_starts_with((string) ($user['department_name'] ?? ''), 'Departemen') ? (string) $user['department_name'] : 'Departemen · ' . ($user['department_name'] ?? ''),
             default      => 'Peserta',
         };
     }
