@@ -29,6 +29,13 @@ final class QuotaRepository
         return Db::one('SELECT capacity, used_count FROM department_quotas WHERE quota_year = ? AND department_id = ?', [$year, $departmentId]);
     }
 
+    /** Tahun pendaftaran yang ditawarkan di halaman publik: tahun kuota terbuka terbaru. */
+    public static function registrationYear(): ?int
+    {
+        $y = Db::value('SELECT MAX(year) FROM annual_quotas WHERE is_open = 1');
+        return $y === null ? null : (int) $y;
+    }
+
     /** Tahun kuota terbuka terdekat (untuk tampilan default). */
     public static function defaultYear(): ?int
     {

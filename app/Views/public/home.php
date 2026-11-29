@@ -41,7 +41,7 @@
       <button type="button" class="video-toggle hero-toggle" id="vidBtn" aria-label="Jeda video latar"><i data-ico="pause"></i></button>
       <div class="wrap">
         <div>
-          <span class="pill"><b>Dibuka</b> Pendaftaran magang periode 2027</span>
+          <span class="pill"><?php if ($quotaYear): ?><b>Dibuka</b> Pendaftaran magang periode <?= e((string) $quotaYear) ?><?php else: ?><b>Segera</b> Pendaftaran magang akan dibuka<?php endif ?></span>
           <h1><span class="light">Bangun karier dari</span> <em>pengalaman nyata</em> <span class="light">bersama tim profesional</span></h1>
           <p class="lead">Daftar, unggah berkas, ikuti pertemuan, hingga kumpulkan laporan magang — semuanya dalam satu akun yang rapi dan transparan.</p>
           <div class="btn-row">

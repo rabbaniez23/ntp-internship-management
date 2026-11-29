@@ -14,7 +14,7 @@ final class PublicController extends Controller
 {
     public function home(Request $r): Response
     {
-        $year = QuotaRepository::defaultYear();
+        $year = QuotaRepository::registrationYear();
         $departments = $year !== null ? QuotaRepository::departments($year) : [];
         $byName = [];
         foreach ($departments as $d) {
