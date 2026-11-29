@@ -56,6 +56,57 @@ return static function (Router $r): void {
     $r->get('/applications/{id}', 'ReviewController@show', $HD);
     $r->post('/applications/{id}/document-decision', 'ReviewController@decideDocument', $HD);
 
+    // ---------- Pertemuan & keputusan akhir (fase 3) ----------
+    $r->get('/meetings', 'MeetingController@redirectToRole', $ANY);
+    $r->get('/participant/meetings', 'MeetingController@index', $P);
+    $r->get('/department/meetings', 'MeetingController@index', $D);
+    $r->get('/hr/meetings', 'MeetingController@index', $H);
+    $r->get('/meetings/{id}', 'MeetingController@show', $ANY);
+    $r->post('/meetings/{id}/response', 'MeetingController@respond', $ANY);
+    $r->post('/hr/applications/{id}/meetings', 'ReviewController@scheduleMeeting', $H);
+    $r->post('/hr/meetings/{id}/reschedule', 'MeetingController@reschedule', $H);
+    $r->post('/hr/meetings/{id}/complete', 'MeetingController@complete', $H);
+    $r->post('/hr/meetings/{id}/cancel', 'MeetingController@cancel', $H);
+    $r->post('/hr/meetings/{id}/no-show', 'MeetingController@noShow', $H);
+    $r->post('/applications/{id}/final-decision', 'ReviewController@decideFinal', $HD);
+    $r->post('/hr/applications/{id}/reject-before-placement', 'ReviewController@rejectBeforePlacement', $H);
+
+    // ---------- Kuota & penempatan (fase 4) ----------
+    $r->get('/hr/quotas', 'QuotaController@index', $H);
+    $r->get('/hr/quotas/{id}', 'QuotaController@show', $H);
+    $r->post('/hr/quotas/{id}', 'QuotaController@save', $H);
+    $r->get('/hr/placements', 'PlacementController@hrIndex', $H);
+    $r->post('/hr/applications/{id}/accept', 'PlacementController@accept', $H);
+    $r->get('/placements/{id}', 'PlacementController@show', $ANY);
+    $r->get('/participant/placement', 'PlacementController@participant', $P);
+    $r->get('/department/participants', 'PlacementController@departmentIndex', $D);
+    $r->post('/participant/placements/{id}/confirm', 'PlacementController@confirm', $P);
+    $r->post('/participant/placements/{id}/cancellation-request', 'PlacementController@cancellationRequest', $P);
+    $r->post('/hr/placements/{id}/start', 'PlacementController@start', $H);
+    $r->post('/hr/placements/{id}/cancel', 'PlacementController@cancel', $H);
+    $r->post('/hr/placements/{id}/terminate', 'PlacementController@terminate', $H);
+    $r->post('/hr/placements/{id}/complete', 'PlacementController@complete', $H);
+    $r->post('/hr/placements/{id}/reopen', 'PlacementController@reopen', $H);
+    $r->post('/hr/placements/{id}/supervisor', 'PlacementController@supervisor', $H);
+    $r->post('/placements/{id}/change-requests', 'PlacementController@requestChange', $ANY);
+    $r->post('/change-requests/{id}/decision', 'PlacementController@decideChange', $ANY);
+    $r->post('/change-requests/{id}/cancel', 'PlacementController@cancelChange', $ANY);
+    $r->post('/hr/change-requests/{id}/apply', 'PlacementController@applyChange', $H);
+
+    // ---------- Laporan & penyelesaian (fase 5) ----------
+    $r->get('/participant/reports', 'ReportController@participantIndex', $P);
+    $r->get('/participant/reports/weekly', 'ReportController@currentWeek', $P);
+    $r->get('/participant/final-report', 'ReportController@participantFinal', $P);
+    $r->get('/department/reports', 'ReportController@departmentIndex', $D);
+    $r->redirect('/department/reports/review', '/department/reports');
+    $r->get('/hr/reports', 'ReportController@hrIndex', $H);
+    $r->get('/reports/{id}', 'ReportController@show', $ANY);
+    $r->post('/reports/{id}/draft', 'ReportController@draft', $P);
+    $r->post('/reports/{id}/submit', 'ReportController@submit', $P);
+    $r->post('/reports/{id}/review', 'ReportController@review', $D);
+    $r->post('/reports/{id}/reopen', 'ReportController@reopen', $D);
+    $r->post('/reports/{id}/comments', 'ReportController@comment', $ANY);
+
     // ---------- Halaman fase berikutnya (data contoh) ----------
     foreach (PageController::paths() as $path) {
         $role = explode('/', trim($path, '/'))[0];

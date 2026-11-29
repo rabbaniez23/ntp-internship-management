@@ -172,3 +172,16 @@ function study_label(?string $level, ?string $program): string
     }
     return trim($level . ' ' . $program);
 }
+
+/** "09.00 – 10.00 WIB" dari dua DATETIME UTC. */
+function fmt_time_range(string $startUtc, string $endUtc): string
+{
+    return Clock::toLocal($startUtc)->format('H.i') . ' – ' . Clock::toLocal($endUtc)->format('H.i') . ' WIB';
+}
+
+/** Bagian tanggal lokal untuk date tile: ['mo' => 'Nov', 'dy' => '17', 'wk' => 'Selasa', 'date' => '2026-11-17']. */
+function local_parts(string $utc): array
+{
+    $d = Clock::toLocal($utc);
+    return ['mo' => BULAN_PENDEK[(int) $d->format('n') - 1], 'dy' => $d->format('j'), 'wk' => HARI[(int) $d->format('w')], 'date' => $d->format('Y-m-d'), 'time' => $d->format('H:i')];
+}

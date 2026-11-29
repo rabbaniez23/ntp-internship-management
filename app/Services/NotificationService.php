@@ -34,6 +34,10 @@ final class NotificationService
         $id = (int) $notification['target_id'];
         return match ($notification['target_type']) {
             'application' => $role === 'participant' ? "/participant/applications/{$id}" : "/applications/{$id}",
+            'meeting'     => "/meetings/{$id}",
+            'placement'   => $role === 'participant' ? '/participant/placement' : "/placements/{$id}",
+            'report'      => "/reports/{$id}",
+            'change'      => $role === 'participant' ? '/participant/placement' : "/placements/{$id}",
             default       => '/notifications',
         };
     }
@@ -48,6 +52,17 @@ final class NotificationService
             'application_rejected'    => ['xCircle', 'red'],
             'application_withdrawn'   => ['xCircle', 'red'],
             'review_needed'           => ['file', 'gold'],
+            'meeting_scheduled', 'meeting_rescheduled' => ['calendar', ''],
+            'meeting_reschedule'      => ['refresh', 'gold'],
+            'meeting_completed'       => ['checkCircle', 'green'],
+            'meeting_cancelled'       => ['xCircle', 'red'],
+            'placement_accepted', 'placement_confirmed', 'placement_started' => ['briefcase', 'green'],
+            'placement_cancel_request', 'placement_cancelled' => ['xCircle', 'red'],
+            'report_submitted'        => ['clipboard', 'gold'],
+            'report_approved'         => ['checkCircle', 'green'],
+            'report_revision'         => ['edit', 'gold'],
+            'change_request'          => ['calendar', 'gold'],
+            'placement_completed'     => ['award', 'green'],
             default                   => ['bell', ''],
         };
     }

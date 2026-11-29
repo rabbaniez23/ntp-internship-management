@@ -81,4 +81,16 @@ final class UserRepository
         }
         return array_map('intval', array_column(Db::all($sql, $params), 'id'));
     }
+
+    /** Akun internal aktif (id, name) untuk pilihan form. */
+    public static function activeList(string $role, ?int $departmentId = null): array
+    {
+        $sql = 'SELECT id, name, department_id FROM users WHERE role = ? AND is_active = 1';
+        $params = [$role];
+        if ($departmentId !== null) {
+            $sql .= ' AND department_id = ?';
+            $params[] = $departmentId;
+        }
+        return Db::all($sql . ' ORDER BY name', $params);
+    }
 }

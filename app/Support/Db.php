@@ -91,16 +91,24 @@ final class Db
         if ($pdo->inTransaction()) {
             return $fn();
         }
-        $pdo->beginTransaction();
-        try {
-            $result = $fn();
-            $pdo->commit();
-            return $result;
-        } catch (Throwable $e) {
-            if ($pdo->inTransaction()) {
-                $pdo->rollBack();
+        // Deadlock/serialization failure (SQLSTATE 40001, MySQL 1213) diulang hingga 3 kali:
+        // seluruh transaksi di-rollback oleh server sehingga aman dijalankan ulang dari awal.
+        for ($attempt = 1; ; $attempt++) {
+            $pdo->beginTransaction();
+            try {
+                $result = $fn();
+                $pdo->commit();
+                return $result;
+            } catch (Throwable $e) {
+                if ($pdo->inTransaction()) {
+                    $pdo->rollBack();
+                }
+                $retry = $e instanceof \PDOException && ($e->getCode() === '40001' || (int) ($e->errorInfo[1] ?? 0) === 1213);
+                if (!$retry || $attempt >= 3) {
+                    throw $e;
+                }
+                usleep(random_int(20000, 80000) * $attempt);
             }
-            throw $e;
         }
     }
 

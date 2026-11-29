@@ -7,7 +7,10 @@ use App\Policies\ApplicationPolicy;
 use App\Repositories\ApplicationRepository;
 use App\Repositories\DocumentRepository;
 use App\Repositories\QuotaRepository;
+use App\Repositories\MeetingRepository;
 use App\Repositories\ReviewRepository;
+use App\Repositories\UserRepository;
+use App\Services\MeetingService;
 use App\Services\ReviewService;
 use App\Services\TimelineService;
 use App\Support\Db;
@@ -55,7 +58,75 @@ final class ReviewController extends Controller
         return $this->redirect("/applications/{$id}");
     }
 
-    private function render(int $id, array $errors, array $old, int $status = 200): Response
+    /** POST /hr/applications/{id}/meetings */
+    public function scheduleMeeting(Request $r, int $id): Response
+    {
+        $in = MeetingController::scheduleInput($r);
+        try {
+            $mid = MeetingService::schedule($this->user(), $id, $in);
+        } catch (ValidationException $e) {
+            return $this->render($id, $e->fields, $in, 422, 'schedule');
+        } catch (HttpException $e) {
+            if (in_array($e->status, [403, 404], true)) {
+                throw $e;
+            }
+            Flash::error($e->getMessage());
+            return $this->redirect("/applications/{$id}");
+        }
+        Flash::success('Pertemuan dijadwalkan. Undangan dikirim ke peserta dan departemen.');
+        return $this->redirect("/meetings/{$mid}");
+    }
+
+    /** POST /applications/{id}/final-decision */
+    public function decideFinal(Request $r, int $id): Response
+    {
+        $input = [
+            'decision'         => (string) $r->input('decision', ''),
+            'public_reason'    => (string) $r->input('public_reason', ''),
+            'internal_note'    => (string) $r->input('internal_note', ''),
+            'phase_version'    => (string) $r->input('phase_version', ''),
+            'expected_version' => (string) $r->input('expected_version', ''),
+            'operation_key'    => (string) $r->input('operation_key', ''),
+        ];
+        try {
+            $status = ReviewService::decideFinal($this->user(), $id, $input);
+        } catch (ValidationException $e) {
+            return $this->render($id, $e->fields, $input, 422, 'final');
+        } catch (HttpException $e) {
+            if ($e->status === 404) {
+                throw $e;
+            }
+            Flash::error($e->getMessage());
+            return $this->redirect("/applications/{$id}");
+        }
+        Flash::success(match ($status) {
+            'final_approved' => 'Keputusan tersimpan. Kandidat lolos seleksi dan siap disahkan penempatannya.',
+            'rejected'       => 'Keputusan tersimpan. Lamaran ditolak dan peserta menerima notifikasi.',
+            default          => 'Keputusan tersimpan. Menunggu keputusan pihak lainnya.',
+        });
+        return $this->redirect("/applications/{$id}");
+    }
+
+    /** POST /hr/applications/{id}/reject-before-placement */
+    public function rejectBeforePlacement(Request $r, int $id): Response
+    {
+        $input = ['reason' => (string) $r->input('reason', ''), 'expected_version' => (string) $r->input('expected_version', ''), 'operation_key' => (string) $r->input('operation_key', '')];
+        try {
+            ReviewService::rejectBeforePlacement($this->user(), $id, $input);
+        } catch (ValidationException $e) {
+            return $this->render($id, $e->fields, $input, 422, 'stop');
+        } catch (HttpException $e) {
+            if (in_array($e->status, [403, 404], true)) {
+                throw $e;
+            }
+            Flash::error($e->getMessage());
+            return $this->redirect("/applications/{$id}");
+        }
+        Flash::success('Proses seleksi dihentikan. Peserta menerima notifikasi beserta alasannya.');
+        return $this->redirect("/applications/{$id}");
+    }
+
+    private function render(int $id, array $errors, array $old, int $status = 200, ?string $openForm = null): Response
     {
         $user = $this->user();
         $app = ApplicationRepository::find($id);
@@ -92,6 +163,21 @@ final class ReviewController extends Controller
             'annual'     => QuotaRepository::annual($year),
             'errors'     => $errors,
             'old'        => $old,
-        ], $status);
+            'openForm'   => $openForm,
+            'isHr'       => $user['role'] === 'hr',
+            'meeting'    => MeetingRepository::scheduledForApplication($id),
+            'meetings'   => MeetingRepository::forApplication($id),
+            'hrUsers'    => UserRepository::activeList('hr'),
+            'deptUsers'  => UserRepository::activeList('department', (int) $app['department_id']),
+            'finalVersion' => (int) ($app['current_final_version'] ?? 0),
+            'finalReviews' => $fv = ((int) ($app['current_final_version'] ?? 0) > 0 ? ReviewRepository::forVersion($id, 'final', (int) $app['current_final_version']) : []),
+            'canFinal'   => $app['status'] === 'awaiting_final_decision' && ApplicationPolicy::canReview($user, $app) && (($fv[$role]['decision'] ?? '') === 'pending'),
+        ] + $this->placementData($user, $app), $status);
+    }
+
+    /** Data penempatan untuk panel HR (fase 4). */
+    private function placementData(array $user, array $app): array
+    {
+        return ['placement' => \App\Repositories\PlacementRepository::forApplication((int) $app['id'])];
     }
 }

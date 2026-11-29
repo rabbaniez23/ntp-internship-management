@@ -39,12 +39,17 @@ final class ApplicationRepository
         return Db::one('SELECT * FROM applications WHERE id = ? FOR UPDATE', [$id]);
     }
 
-    /** Lamaran aktif (belum ditolak/dibatalkan) milik peserta. */
+    /**
+     * Lamaran aktif milik peserta (BR-01): draft s/d accepted dengan penempatan belum terminal.
+     * Accepted yang penempatannya selesai/batal/dihentikan tidak lagi dihitung aktif.
+     */
     public static function activeForParticipant(int $userId): ?array
     {
         return Db::one(
-            "SELECT id, status FROM applications WHERE participant_id = ? AND status NOT IN ('rejected', 'withdrawn')
-             ORDER BY id DESC LIMIT 1",
+            "SELECT a.id, a.status FROM applications a LEFT JOIN placements p ON p.application_id = a.id
+             WHERE a.participant_id = ? AND a.status NOT IN ('rejected', 'withdrawn')
+               AND NOT (a.status = 'accepted' AND p.status IN ('completed', 'cancelled', 'terminated'))
+             ORDER BY a.id DESC LIMIT 1",
             [$userId]
         );
     }

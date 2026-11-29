@@ -33,6 +33,25 @@ final class Clock
         return self::nowUtc()->setTimezone(self::localZone())->format('Y-m-d');
     }
 
+    /** "2026-12-01" + "09:30" (waktu lokal) → DATETIME UTC untuk database; null bila tidak valid. */
+    public static function localToDb(string $date, string $time): ?string
+    {
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date) || !preg_match('/^\d{2}:\d{2}$/', $time)) {
+            return null;
+        }
+        $d = DateTimeImmutable::createFromFormat('!Y-m-d H:i', "{$date} {$time}", self::localZone());
+        if ($d === false || $d->format('Y-m-d H:i') !== "{$date} {$time}") {
+            return null;
+        }
+        return $d->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d H:i:s.u');
+    }
+
+    /** DATETIME UTC → objek waktu lokal. */
+    public static function toLocal(string $utc): DateTimeImmutable
+    {
+        return (new DateTimeImmutable($utc, new DateTimeZone('UTC')))->setTimezone(self::localZone());
+    }
+
     /** Untuk test. */
     public static function freeze(?DateTimeImmutable $at): void
     {

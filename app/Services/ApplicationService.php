@@ -92,6 +92,9 @@ final class ApplicationService
             if (ApplicationRepository::activeForParticipant((int) $user['id']) !== null) {
                 throw HttpException::conflict('DUPLICATE_APPLICATION', 'Kamu sudah memiliki lamaran aktif.');
             }
+            if (\App\Repositories\PlacementRepository::participantEverStarted((int) $user['id'])) {
+                throw HttpException::conflict('ALREADY_INTERNED', 'Kamu sudah pernah menjalani magang. Pengajuan baru belum didukung; hubungi HR.');
+            }
             self::saveProfile($user, $v);
             $tmp = 'TMP-' . bin2hex(random_bytes(8));
             $id = Db::insert(

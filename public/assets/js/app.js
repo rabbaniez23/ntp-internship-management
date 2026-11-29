@@ -442,6 +442,11 @@
     document.querySelectorAll('form[data-noop]').forEach(function (f) { f.addEventListener('submit', function (e) { e.preventDefault(); }); });
     document.querySelectorAll('template[data-flash]').forEach(function (t) { toast(t.content.textContent.trim(), t.dataset.flash === 'error' ? 'error' : ''); });
     document.querySelectorAll('[data-confirm-submit]').forEach(function (b) { b.addEventListener('click', function (e) { var d = document.getElementById(b.dataset.confirmSubmit); if (d && d.showModal) { e.preventDefault(); d._trigger = b; d.showModal(); } }); });
+    document.querySelectorAll('select[name=mode]').forEach(function (sel) { var f = sel.form; if (!f) return; var sync = function () { f.querySelectorAll('[data-mode]').forEach(function (el) { el.hidden = el.dataset.mode !== sel.value; }); }; sel.addEventListener('change', sync); });
+    document.querySelectorAll('select[data-nav]').forEach(function (sel) { sel.addEventListener('change', function () { location.href = sel.dataset.nav + encodeURIComponent(sel.value); }); });
+    document.querySelectorAll('form[data-autosubmit] select').forEach(function (sel) { sel.addEventListener('change', function () { sel.form.submit(); }); });
+    document.querySelectorAll('dialog[data-open]').forEach(function (d) { if (d.showModal) d.showModal(); });
+    document.querySelectorAll('form[data-once]').forEach(function (f) { f.addEventListener('submit', function () { var b = f.querySelector('[type=submit]'); if (b) setTimeout(function () { b.disabled = true; }, 0); }); });
     document.dispatchEvent(new CustomEvent('ntp:ready'));
   });
 })();

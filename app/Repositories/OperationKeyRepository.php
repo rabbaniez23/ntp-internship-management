@@ -7,10 +7,15 @@ use App\Support\Db;
 
 final class OperationKeyRepository
 {
+    /**
+     * Baca kunci operasi tanpa locking read: FOR UPDATE pada baris yang belum ada memasang gap lock
+     * yang membuat dua transaksi paralel saling deadlock. Duplikasi paralel tetap dicegah unique key
+     * saat store() (transaksi kedua di-rollback).
+     */
     public static function lock(int $actorId, string $action, string $key): ?array
     {
         return Db::one(
-            'SELECT * FROM operation_keys WHERE actor_user_id = ? AND action = ? AND operation_key = ? FOR UPDATE',
+            'SELECT * FROM operation_keys WHERE actor_user_id = ? AND action = ? AND operation_key = ?',
             [$actorId, $action, $key]
         );
     }

@@ -331,7 +331,23 @@ $test('derive status mengikuti BR-04…BR-08', function () {
     same('rejected', ReviewService::derive(['hr' => 'revision_requested', 'department' => 'rejected']), 'tolak menang');
 });
 
+// ---------- Test per fase berikutnya (berbagi fixture di atas) ----------
+$hrUser = $hr;
+$deptUser = $it;
+/** Lamaran yang berkasnya sudah disetujui dua pihak. */
+$approvedApp = static function (string $email, int $dept, array $deptReviewer) use ($participantWithDraft, $version, $decide, $hr): array {
+    [$u, $id] = $participantWithDraft($email, $dept);
+    ApplicationService::submit($u, $id, $version($id), op());
+    $decide($hr, $id, 'approved');
+    $decide($deptReviewer, $id, 'approved');
+    return [$u, $id];
+};
+foreach (glob(__DIR__ . '/cases/*.php') ?: [] as $caseFile) {
+    require $caseFile;
+}
+
 // ---------- Jalankan ----------
+\App\Support\Clock::freeze(null);
 $filter = $argv[1] ?? '';
 $pass = $fail = 0;
 foreach ($tests as $name => $fn) {
@@ -344,7 +360,15 @@ foreach ($tests as $name => $fn) {
         echo "  \033[32m✓\033[0m {$name}\n";
     } catch (Throwable $e) {
         $fail++;
-        echo "  \033[31m✗ {$name}\033[0m\n      " . get_class($e) . ': ' . $e->getMessage() . "\n      " . basename($e->getFile()) . ':' . $e->getLine() . "\n";
+        $where = $e->getFile() . ':' . $e->getLine();
+        foreach ($e->getTrace() as $t) {
+            if (isset($t['file']) && str_contains($t['file'], 'tests')) {
+                $where = basename($t['file']) . ':' . $t['line'];
+                break;
+            }
+        }
+        $fields = $e instanceof ValidationException ? ' ' . json_encode($e->fields, JSON_UNESCAPED_UNICODE) : '';
+        echo "  \033[31m✗ {$name}\033[0m\n      " . get_class($e) . ': ' . $e->getMessage() . $fields . "\n      di " . $where . "\n";
     }
 }
 

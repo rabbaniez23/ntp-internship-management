@@ -38,6 +38,12 @@ $whoMine = $myRole === 'hr' ? 'HR' : $app['department_name'];
   <div class="alert alert-warning"><?= icon('info') ?><p>Lamaran ini sudah dibatalkan oleh peserta.</p></div>
 <?php elseif ($app['status'] === 'document_approved'): ?>
   <div class="alert alert-success"><?= icon('checkCircle') ?><p>Berkas versi <?= $v ?> disetujui HR dan departemen. Tahap berikutnya: <strong>pertemuan</strong>.</p></div>
+<?php elseif ($app['status'] === 'meeting_scheduled'): ?>
+  <div class="alert alert-info"><?= icon('calendar') ?><p>Pertemuan sudah dijadwalkan. Keputusan akhir dibuka setelah HR menandai pertemuan selesai.</p></div>
+<?php elseif ($app['status'] === 'awaiting_final_decision'): ?>
+  <div class="alert alert-info"><?= icon('hourglass') ?><p>Pertemuan selesai. Menunggu <strong>keputusan akhir</strong> HR dan departemen.</p></div>
+<?php elseif ($app['status'] === 'final_approved'): ?>
+  <div class="alert alert-success"><?= icon('checkCircle') ?><p><strong>Lolos seleksi.</strong> Menunggu HR mengesahkan penempatan sesuai kuota.</p></div>
 <?php endif ?>
 
 <div class="grid grid-main">
@@ -101,6 +107,7 @@ $whoMine = $myRole === 'hr' ? 'HR' : $app['department_name'];
 
   <aside class="stack">
     <div class="card"><?= View::partial('partials/approvals', ['app' => $app, 'reviews' => $reviews, 'previous' => $previous]) ?></div>
+    <?= View::partial('review/selection', get_defined_vars()) ?>
 
     <?php if ($canDecide): ?>
       <form class="card" method="post" action="/applications/<?= $id ?>/document-decision" id="decForm" novalidate>
