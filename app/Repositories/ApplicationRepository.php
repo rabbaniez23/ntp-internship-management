@@ -107,6 +107,7 @@ final class ApplicationRepository
 
         $rows = Db::all(
             'SELECT a.id, a.public_number, a.status, a.submitted_at, a.created_at, a.current_submission_version, a.version,
+                    a.proposed_start_date, a.proposed_end_date,
                     u.name AS participant_name, u.email AS participant_email, d.name AS department_name,
                     (SELECT GROUP_CONCAT(r.reviewer_role ORDER BY r.reviewer_role) FROM application_reviews r
                       WHERE r.application_id = a.id AND r.phase = \'document\' AND r.phase_version = a.current_submission_version

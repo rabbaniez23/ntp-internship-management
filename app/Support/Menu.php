@@ -17,10 +17,10 @@ final class Menu
                 ['Utama', [['dashboard', 'Dashboard', '/hr/dashboard', 'home', 0]]],
                 ['Seleksi', [
                     ['lamaran', 'Lamaran', '/hr/applications', 'file', ApplicationRepository::countAwaitingReview('hr', null)],
-                    ['pertemuan', 'Pertemuan', '/hr/meetings', 'calendar', 0],
+                    ['pertemuan', 'Pertemuan', '/hr/meetings', 'calendar', self::count("SELECT COUNT(*) FROM applications WHERE status = 'document_approved'")],
                 ]],
                 ['Penempatan', [
-                    ['penempatan', 'Penempatan', '/hr/placements', 'briefcase', 0],
+                    ['penempatan', 'Penempatan', '/hr/placements', 'briefcase', self::count("SELECT COUNT(*) FROM applications WHERE status = 'final_approved'")],
                     ['kalender', 'Kalender', '/hr/calendar', 'grid', 0],
                     ['kuota', 'Kuota tahunan', '/hr/quotas', 'pie', 0],
                 ]],
@@ -42,7 +42,7 @@ final class Menu
                 ['Bimbingan', [
                     ['peserta', 'Peserta departemen', '/department/participants', 'briefcase', 0],
                     ['kalender', 'Kalender departemen', '/department/calendar', 'grid', 0],
-                    ['laporan', 'Laporan bimbingan', '/department/reports', 'clipboard', 0],
+                    ['laporan', 'Laporan bimbingan', '/department/reports', 'clipboard', self::count("SELECT COUNT(*) FROM report_assignments ra JOIN placements p ON p.id = ra.placement_id WHERE ra.status = 'submitted' AND p.supervisor_user_id = ?", [(int) $user['id']])],
                 ]],
                 ['Akun', [
                     ['notifikasi', 'Notifikasi', '/notifications', 'bell', $unread],
@@ -53,11 +53,11 @@ final class Menu
                 ['Utama', [['dashboard', 'Dashboard', '/participant/dashboard', 'home', 0]]],
                 ['Seleksi', [
                     ['lamaran', 'Lamaran saya', '/participant/applications', 'file', 0],
-                    ['pertemuan', 'Jadwal pertemuan', '/participant/meetings', 'calendar', 0],
+                    ['pertemuan', 'Jadwal pertemuan', '/participant/meetings', 'calendar', self::count("SELECT COUNT(*) FROM meetings m JOIN meeting_participants mp ON mp.meeting_id = m.id AND mp.meeting_version = m.version WHERE m.status = 'scheduled' AND mp.user_id = ? AND mp.response = 'pending'", [(int) $user['id']])],
                 ]],
                 ['Magang', [
-                    ['magang', 'Magang saya', '/participant/placement', 'briefcase', 0],
-                    ['laporan', 'Laporan mingguan', '/participant/reports', 'clipboard', 0],
+                    ['magang', 'Magang saya', '/participant/placement', 'briefcase', self::count("SELECT COUNT(*) FROM placements WHERE participant_id = ? AND status = 'pending_confirmation'", [(int) $user['id']])],
+                    ['laporan', 'Laporan mingguan', '/participant/reports', 'clipboard', self::count("SELECT COUNT(*) FROM report_assignments ra JOIN placements p ON p.id = ra.placement_id WHERE p.participant_id = ? AND ra.kind = 'weekly' AND ra.status = 'revision_requested'", [(int) $user['id']])],
                     ['laporan-akhir', 'Laporan akhir', '/participant/final-report', 'award', 0],
                 ]],
                 ['Akun', [
@@ -66,6 +66,16 @@ final class Menu
                 ]],
             ],
         };
+    }
+
+    /** Angka badge (0 bila query gagal agar menu tetap tampil). */
+    private static function count(string $sql, array $params = []): int
+    {
+        try {
+            return (int) \App\Support\Db::value($sql, $params);
+        } catch (\Throwable) {
+            return 0;
+        }
     }
 
     public static function roleLabel(array $user): string

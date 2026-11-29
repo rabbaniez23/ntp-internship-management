@@ -2,6 +2,7 @@
 /**
  * P-01 Dashboard peserta.
  * @var ?array $app @var array $reviews @var array $previous @var array $timeline @var int $docCount @var int $reqCount
+ * @var ?array $meeting @var ?array $placement
  */
 
 use App\Services\DatePeriodService;
@@ -54,6 +55,10 @@ $first = explode(' ', trim($user['name']))[0];
         'submitted', 'under_review' => ['Lamaranmu sedang ditinjau', "HR dan {$app['department_name']} sedang memeriksa berkas versi {$v}."],
         'revision_requested' => ['Berkasmu perlu diperbaiki', 'Baca catatan revisi, perbaiki berkas, lalu kirim ulang sebagai versi baru.'],
         'document_approved'  => ['Berkasmu sudah disetujui 🎉', "HR dan {$app['department_name']} telah menyetujui berkas versi {$v}. Tahap berikutnya adalah pertemuan dengan HR dan departemen."],
+        'meeting_scheduled'  => ['Pertemuan sudah dijadwalkan', $meeting ? 'Pertemuan seleksi pada ' . fmt_dt($meeting['starts_at']) . '. Konfirmasi kehadiranmu.' : 'Cek menu Jadwal pertemuan.'],
+        'awaiting_final_decision' => ['Menunggu keputusan akhir', "Pertemuan selesai. HR dan {$app['department_name']} sedang menentukan hasil seleksi."],
+        'final_approved'     => ['Selamat, kamu lolos seleksi 🎉', 'HR akan menetapkan periode final dan pembimbing sesuai kuota penerimaan.'],
+        'accepted'           => ['Selamat, kamu diterima magang 🎉', $placement ? 'Penempatan ' . status_label($placement['status']) . ' · ' . fmt_date($placement['start_date'], true) . ' – ' . fmt_date($placement['end_date'], true) . '.' : 'Cek menu Magang saya.'],
         'rejected'           => ['Lamaran tidak dapat dilanjutkan', 'Terima kasih sudah mendaftar. Kamu dapat mengajukan lamaran baru bila sesuai.'],
         'withdrawn'          => ['Lamaran dibatalkan', 'Lamaran ini sudah kamu batalkan. Kamu dapat membuat lamaran baru kapan saja.'],
         default              => ['Lamaranmu sedang diproses', status_label($status)],
@@ -82,6 +87,12 @@ $first = explode(' ', trim($user['name']))[0];
       'submitted', 'under_review' => ['hourglass', 'Tunggu pemeriksaan berkas', 'Kamu akan menerima notifikasi setiap ada keputusan dari HR atau departemen.', ["/participant/applications/{$id}", 'Lihat detail lamaran']],
       'revision_requested' => ['edit', 'Perbaiki berkas lamaran', 'Unggah berkas yang diperbaiki, lalu kirim ulang. Versi lama tetap tersimpan.', ["/participant/applications/{$id}/edit?step=3", 'Perbaiki berkas']],
       'document_approved'  => ['calendar', 'Tunggu jadwal pertemuan', 'HR akan menjadwalkan pertemuan dengan kamu dan departemen. Jadwal akan muncul di menu Jadwal pertemuan.', ['/participant/meetings', 'Jadwal pertemuan']],
+      'meeting_scheduled'  => ['calendar', 'Konfirmasi kehadiran pertemuan', $meeting ? fmt_dt($meeting['starts_at']) . ' · ' . ($meeting['mode'] === 'online' ? 'daring' : (string) $meeting['location']) : 'Lihat detail jadwal.', [$meeting ? '/meetings/' . (int) $meeting['id'] : '/participant/meetings', 'Buka jadwal pertemuan']],
+      'awaiting_final_decision' => ['hourglass', 'Tunggu keputusan akhir', 'Kamu akan menerima notifikasi setelah HR dan departemen memutuskan.', ["/participant/applications/{$id}", 'Lihat detail lamaran']],
+      'final_approved'     => ['hourglass', 'Tunggu penempatan dari HR', 'Penempatan disahkan sesuai ketersediaan kuota tahun mulai magang.', ["/participant/applications/{$id}", 'Lihat detail lamaran']],
+      'accepted'           => $placement && $placement['status'] === 'pending_confirmation'
+                                ? ['briefcase', 'Konfirmasi penempatan magang', 'Periksa periode final dan pembimbing, lalu konfirmasi penempatan.', ['/participant/placement', 'Konfirmasi penempatan']]
+                                : ['briefcase', 'Lihat penempatan magang', $placement ? 'Mulai ' . fmt_date($placement['start_date']) . ' · pembimbing ' . $placement['supervisor_name'] . '.' : '', ['/participant/placement', 'Magang saya']],
       'rejected', 'withdrawn' => ['file', 'Buat lamaran baru', $status === 'rejected' && $app['public_rejection_reason'] ? 'Alasan: ' . $app['public_rejection_reason'] : 'Riwayat lamaran sebelumnya tetap tersimpan.', ['/participant/applications/new', 'Buat lamaran baru']],
       default              => null,
   };
@@ -124,4 +135,4 @@ $first = explode(' ', trim($user['name']))[0];
 </section>
 <?php endif ?>
 
-<?= View::partial('static/peserta/dashboard-aktif') ?>
+

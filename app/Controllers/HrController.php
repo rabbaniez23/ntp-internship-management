@@ -26,13 +26,31 @@ final class HrController extends Controller
             'years'       => $years,
             'annual'      => QuotaRepository::annual($year),
             'quotas'      => QuotaRepository::departments($year),
-            'activeToday' => (int) Db::value("SELECT COUNT(*) FROM placements WHERE status = 'active'"),
+            'activeToday' => (int) Db::value("SELECT COUNT(*) FROM placements WHERE status = 'active' AND start_date <= ? AND COALESCE(effective_end_date, end_date) >= ?", [\App\Support\Clock::todayLocal(), \App\Support\Clock::todayLocal()]),
+            'reportIssues' => self::reportIssues(null),
             'byStatus'    => $counts['by_status'],
             'queue'       => ApplicationRepository::awaitingReview('hr', null, 5),
             'queueCount'  => ApplicationRepository::countAwaitingReview('hr', null),
             'readyMeet'   => ApplicationRepository::byStatus(['document_approved'], null, 5),
             'readyPlace'  => ApplicationRepository::byStatus(['final_approved'], null, 5),
         ]);
+    }
+
+    /** Peserta aktif dengan laporan lewat tenggat atau perlu revisi (BR-34). */
+    public static function reportIssues(?int $departmentId, ?int $supervisorId = null): array
+    {
+        \App\Services\PlacementService::sync();
+        $rows = \App\Repositories\PlacementRepository::search(['status' => 'open', 'supervisor_id' => $supervisorId ?? ''], $departmentId);
+        $rows = array_values(array_filter($rows, static fn ($p) => in_array($p['status'], ['active', 'pending_completion'], true)));
+        $sum = \App\Repositories\ReportRepository::summaryByPlacement(array_map(static fn ($p) => (int) $p['id'], $rows));
+        $out = [];
+        foreach ($rows as $p) {
+            $s = $sum[(int) $p['id']] ?? null;
+            if ($s && ($s['overdue'] > 0 || $s['revision'] > 0 || $s['submitted'] > 0)) {
+                $out[] = $p + ['sum' => $s];
+            }
+        }
+        return array_slice($out, 0, 6);
     }
 
     public function applications(Request $r): Response

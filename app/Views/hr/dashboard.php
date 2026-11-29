@@ -2,7 +2,7 @@
 /**
  * H-01 Dashboard HR (data asli).
  * @var int $year @var array $years @var ?array $annual @var array $quotas @var int $activeToday @var array $byStatus
- * @var array $queue @var int $queueCount @var array $readyMeet @var array $readyPlace
+ * @var array $queue @var int $queueCount @var array $readyMeet @var array $readyPlace @var array $reportIssues
  */
 
 use App\Support\Auth;
@@ -99,13 +99,19 @@ $unallocated = $cap - array_sum(array_map(static fn ($q) => (int) $q['capacity']
     <?php if (!$readyPlace): ?><p class="muted small mb-0">Belum ada kandidat yang lolos keputusan akhir.</p><?php endif ?>
     <ul class="list">
       <?php foreach ($readyPlace as $a): ?>
-        <li><a class="person" href="/applications/<?= (int) $a['id'] ?>"><?= avatar($a['participant_name']) ?><span><span class="name"><?= e($a['participant_name']) ?></span><span class="sub"><?= e($a['department_name']) ?></span></span></a><a class="btn btn-primary btn-sm" href="/hr/placements">Sahkan</a></li>
+        <li><a class="person" href="/applications/<?= (int) $a['id'] ?>"><?= avatar($a['participant_name']) ?><span><span class="name"><?= e($a['participant_name']) ?></span><span class="sub"><?= e($a['department_name']) ?></span></span></a><a class="btn btn-primary btn-sm" href="/hr/placements?app=<?= (int) $a['id'] ?>">Sahkan</a></li>
       <?php endforeach ?>
     </ul>
   </div>
   <div class="card">
     <div class="card-head"><div><h2>Laporan belum lengkap</h2><div class="sub">Peserta aktif dengan laporan terlambat/revisi</div></div><a class="more" href="/hr/reports">Monitoring <?= icon('chevronRight', 'ico-sm') ?></a></div>
-    <p class="muted small mb-0">Belum ada peserta magang aktif.</p>
+    <?php if (!$reportIssues): ?><p class="muted small mb-0">Tidak ada laporan yang terlambat atau perlu tindak lanjut.</p><?php endif ?>
+    <ul class="list">
+      <?php foreach ($reportIssues as $p): ?>
+        <li><a class="person" href="/hr/reports?placement_id=<?= (int) $p['id'] ?>"><?= avatar($p['participant_name']) ?><span><span class="name"><?= e($p['participant_name']) ?></span><span class="sub"><?= e($p['department_name']) ?> · <?= (int) $p['sum']['ok'] ?>/<?= (int) $p['sum']['n'] ?> disetujui</span></span></a>
+          <span><?php if ($p['sum']['overdue']): ?><?= badge('late', $p['sum']['overdue'] . ' lewat tenggat') ?><?php endif ?><?php if ($p['sum']['revision']): ?> <?= badge('revision_requested') ?><?php endif ?><?php if ($p['sum']['submitted']): ?> <?= badge('submitted', $p['sum']['submitted'] . ' menunggu review') ?><?php endif ?></span></li>
+      <?php endforeach ?>
+    </ul>
   </div>
 </div>
 <?php View::start('scripts') ?>

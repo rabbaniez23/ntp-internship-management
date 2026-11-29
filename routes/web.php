@@ -6,7 +6,6 @@ declare(strict_types=1);
  * 'auth' => true | [role, ...]  ·  'guest' => true
  */
 
-use App\Controllers\PageController;
 use App\Support\Router;
 
 return static function (Router $r): void {
@@ -107,11 +106,23 @@ return static function (Router $r): void {
     $r->post('/reports/{id}/reopen', 'ReportController@reopen', $D);
     $r->post('/reports/{id}/comments', 'ReportController@comment', $ANY);
 
-    // ---------- Halaman fase berikutnya (data contoh) ----------
-    foreach (PageController::paths() as $path) {
-        $role = explode('/', trim($path, '/'))[0];
-        $r->get($path, 'PageController@show', ['auth' => [$role === 'participant' ? 'participant' : ($role === 'hr' ? 'hr' : 'department')]]);
-    }
+    // ---------- Kalender, ekspor, pengaturan (fase 6) ----------
+    $r->get('/hr/calendar', 'CalendarController@index', $H);
+    $r->get('/department/calendar', 'CalendarController@index', $D);
+    $r->get('/calendar', 'CalendarController@index', $HD);
+    $r->get('/hr/export', 'ExportController@page', $H);
+    $r->get('/exports/applications.csv', 'ExportController@applications', $HD);
+    $r->get('/exports/placements.csv', 'ExportController@placements', $HD);
+    $r->get('/exports/reports.csv', 'ExportController@reports', $HD);
+    $r->get('/exports/quotas.csv', 'ExportController@quotas', $HD);
+    $r->get('/hr/settings', 'SettingsController@index', $H);
+    $r->post('/hr/settings/departments', 'SettingsController@saveDepartment', $H);
+    $r->post('/hr/settings/document-requirements', 'SettingsController@saveRequirement', $H);
+    $r->post('/hr/accounts', 'SettingsController@createAccount', $H);
+    $r->post('/hr/accounts/{id}/active', 'SettingsController@toggleAccount', $H);
+    $r->post('/hr/accounts/{id}/reset-link', 'SettingsController@resetLink', $H);
+    $r->get('/reset-password', 'SettingsController@showReset');
+    $r->post('/reset-password', 'SettingsController@doReset');
 
     // ---------- Alamat lama prototype (.html) ----------
     $legacy = [

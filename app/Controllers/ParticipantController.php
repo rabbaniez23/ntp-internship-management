@@ -25,8 +25,15 @@ final class ParticipantController extends Controller
     public function dashboard(Request $r): Response
     {
         $user = $this->user();
+        \App\Services\PlacementService::sync();
+        $placement = \App\Repositories\PlacementRepository::latestForParticipant((int) $user['id']);
+        if ($placement && in_array($placement['status'], ['active', 'pending_completion'], true)) {
+            return $this->activeDashboard($user, $placement);
+        }
         $app = ApplicationRepository::latestForParticipant((int) $user['id']);
-        $data = ['title' => 'Dashboard', 'nav' => 'dashboard', 'app' => $app];
+        $data = ['title' => 'Dashboard', 'nav' => 'dashboard', 'app' => $app,
+                 'meeting' => $app ? \App\Repositories\MeetingRepository::scheduledForApplication((int) $app['id']) : null,
+                 'placement' => $app ? \App\Repositories\PlacementRepository::forApplication((int) $app['id']) : null];
         if ($app !== null) {
             $v = (int) $app['current_submission_version'];
             $data += [
@@ -38,6 +45,33 @@ final class ParticipantController extends Controller
             ];
         }
         return $this->view('participant/dashboard', $data);
+    }
+
+    /** Dashboard saat magang berjalan: tugas laporan minggu ini + progres (P-10). */
+    private function activeDashboard(array $user, array $p): Response
+    {
+        $weeks = \App\Repositories\ReportRepository::forPlacement((int) $p['id'], 'weekly');
+        $current = null;
+        $todo = [];
+        foreach ($weeks as $w) {
+            $d = \App\Services\ReportService::display($w);
+            if ($d['current']) {
+                $current = $w;
+            }
+            if ($d['status'] === 'revision_requested' || ($d['status'] === 'draft' && $d['overdue'])) {
+                $todo[] = $w;
+            }
+        }
+        $current ??= end($weeks) ?: null;
+        $lastComment = Db::one(
+            'SELECT c.*, u.name AS author_name, ra.week_index, ra.kind FROM report_comments c JOIN report_assignments ra ON ra.id = c.report_assignment_id JOIN users u ON u.id = c.author_user_id
+             WHERE ra.placement_id = ? AND c.author_user_id <> ? ORDER BY c.created_at DESC LIMIT 1',
+            [$p['id'], $user['id']]
+        );
+        return $this->view('participant/dashboard-active', [
+            'title' => 'Dashboard', 'nav' => 'dashboard', 'p' => $p, 'weeks' => $weeks, 'current' => $current, 'todo' => $todo,
+            'final' => \App\Repositories\ReportRepository::finalFor((int) $p['id']), 'lastComment' => $lastComment,
+        ]);
     }
 
     /** "Lamaran saya": arahkan ke lamaran terbaru atau formulir baru. */
